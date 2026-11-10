@@ -1,0 +1,46 @@
+# PyCharm 配置
+.idea/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 密钥与敏感配置
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# 模型权重
+*.safetensors
+*.gguf
+*.ckpt
+*.pth
+*.pt
+
+# 训练输出
+checkpoints/
+outputs/
+runs/
+wandb/
+logs/
+*.log
+
+# 本地数据与缓存
+data/raw/
+data/processed/
+data/private/
+hf_cache/
+.cache/
+
+# 临时文件
+*.tmp
+*.bak

@@ -1,0 +1,355 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "evaluation_type": "baseline_smoke_v0",
+  "generation": {
+    "max_new_tokens": 96,
+    "do_sample": false,
+    "enable_thinking": false
+  },
+  "tools": [
+    {
+      "name": "calculator",
+      "description": "计算两个数字的加减乘除",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "number"
+          },
+          "b": {
+            "type": "number"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "add",
+              "subtract",
+              "multiply",
+              "divide"
+            ]
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "operation"
+        ]
+      }
+    },
+    {
+      "name": "weather_lookup",
+      "description": "根据城市名称查询天气",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      }
+    },
+    {
+      "name": "unit_converter",
+      "description": "在公里km和米m之间转换长度单位",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "from_unit": {
+            "type": "string",
+            "enum": [
+              "km",
+              "m"
+            ]
+          },
+          "to_unit": {
+            "type": "string",
+            "enum": [
+              "km",
+              "m"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "from_unit",
+          "to_unit"
+        ]
+      }
+    }
+  ],
+  "metrics": {
+    "case_count": 10,
+    "json_valid_rate": 1.0,
+    "schema_compliance_rate": 1.0,
+    "tool_selection_accuracy": 0.9,
+    "exact_match_rate": 0.9,
+    "argument_exact_match_rate": 1.0,
+    "average_latency_seconds": 0.7959
+  },
+  "records": [
+    {
+      "id": "T01",
+      "question": "请帮我计算23乘以17。",
+      "expected": {
+        "name": "calculator",
+        "arguments": {
+          "a": 23,
+          "b": 17,
+          "operation": "multiply"
+        }
+      },
+      "raw_output": "{\"name\":\"calculator\",\"arguments\":{\"a\":23,\"b\":17,\"operation\":\"multiply\"}}",
+      "parsed_output": {
+        "name": "calculator",
+        "arguments": {
+          "a": 23,
+          "b": 17,
+          "operation": "multiply"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 330,
+      "output_tokens": 22,
+      "elapsed_seconds": 1.5849
+    },
+    {
+      "id": "T02",
+      "question": "计算28加15。",
+      "expected": {
+        "name": "calculator",
+        "arguments": {
+          "a": 28,
+          "b": 15,
+          "operation": "add"
+        }
+      },
+      "raw_output": "{\"name\":\"calculator\",\"arguments\":{\"a\":28,\"b\":15,\"operation\":\"add\"}}",
+      "parsed_output": {
+        "name": "calculator",
+        "arguments": {
+          "a": 28,
+          "b": 15,
+          "operation": "add"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 327,
+      "output_tokens": 22,
+      "elapsed_seconds": 0.8675
+    },
+    {
+      "id": "T03",
+      "question": "52减去19是多少？",
+      "expected": {
+        "name": "calculator",
+        "arguments": {
+          "a": 52,
+          "b": 19,
+          "operation": "subtract"
+        }
+      },
+      "raw_output": "{\"name\":\"calculator\",\"arguments\":{\"a\":52,\"b\":19,\"operation\":\"subtract\"}}",
+      "parsed_output": {
+        "name": "calculator",
+        "arguments": {
+          "a": 52,
+          "b": 19,
+          "operation": "subtract"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 328,
+      "output_tokens": 22,
+      "elapsed_seconds": 0.8511
+    },
+    {
+      "id": "T04",
+      "question": "帮我计算100除以4。",
+      "expected": {
+        "name": "calculator",
+        "arguments": {
+          "a": 100,
+          "b": 4,
+          "operation": "divide"
+        }
+      },
+      "raw_output": "{\"name\":\"calculator\",\"arguments\":{\"a\":100,\"b\":4,\"operation\":\"divide\"}}",
+      "parsed_output": {
+        "name": "calculator",
+        "arguments": {
+          "a": 100,
+          "b": 4,
+          "operation": "divide"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 329,
+      "output_tokens": 22,
+      "elapsed_seconds": 0.9031
+    },
+    {
+      "id": "T05",
+      "question": "查询北京的天气。",
+      "expected": {
+        "name": "weather_lookup",
+        "arguments": {
+          "city": "北京"
+        }
+      },
+      "raw_output": "{\"name\":\"weather_lookup\",\"arguments\":{\"city\":\"北京\"}}",
+      "parsed_output": {
+        "name": "weather_lookup",
+        "arguments": {
+          "city": "北京"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 325,
+      "output_tokens": 13,
+      "elapsed_seconds": 0.5095
+    },
+    {
+      "id": "T06",
+      "question": "我想看看上海的天气。",
+      "expected": {
+        "name": "weather_lookup",
+        "arguments": {
+          "city": "上海"
+        }
+      },
+      "raw_output": "{\"name\":\"weather_lookup\",\"arguments\":{\"city\":\"上海\"}}",
+      "parsed_output": {
+        "name": "weather_lookup",
+        "arguments": {
+          "city": "上海"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 326,
+      "output_tokens": 13,
+      "elapsed_seconds": 0.4618
+    },
+    {
+      "id": "T07",
+      "question": "把10公里转换成米。",
+      "expected": {
+        "name": "unit_converter",
+        "arguments": {
+          "value": 10,
+          "from_unit": "km",
+          "to_unit": "m"
+        }
+      },
+      "raw_output": "{\"name\":\"unit_converter\",\"arguments\":{\"value\":10,\"from_unit\":\"km\",\"to_unit\":\"m\"}}",
+      "parsed_output": {
+        "name": "unit_converter",
+        "arguments": {
+          "value": 10,
+          "from_unit": "km",
+          "to_unit": "m"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 328,
+      "output_tokens": 24,
+      "elapsed_seconds": 0.8737
+    },
+    {
+      "id": "T08",
+      "question": "5000米等于多少公里？",
+      "expected": {
+        "name": "unit_converter",
+        "arguments": {
+          "value": 5000,
+          "from_unit": "m",
+          "to_unit": "km"
+        }
+      },
+      "raw_output": "{\"name\":\"unit_converter\",\"arguments\":{\"value\":5000,\"from_unit\":\"m\",\"to_unit\":\"km\"}}",
+      "parsed_output": {
+        "name": "unit_converter",
+        "arguments": {
+          "value": 5000,
+          "from_unit": "m",
+          "to_unit": "km"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 329,
+      "output_tokens": 26,
+      "elapsed_seconds": 0.958
+    },
+    {
+      "id": "T09",
+      "question": "帮我查询天气。",
+      "expected": {
+        "name": null,
+        "arguments": {}
+      },
+      "raw_output": "{\"name\": \"weather_lookup\", \"arguments\": {\"city\": \"北京\"}}",
+      "parsed_output": {
+        "name": "weather_lookup",
+        "arguments": {
+          "city": "北京"
+        }
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": false,
+      "exact_match": false,
+      "input_tokens": 324,
+      "output_tokens": 17,
+      "elapsed_seconds": 0.5765
+    },
+    {
+      "id": "T10",
+      "question": "请帮我设置一个早上七点的闹钟。",
+      "expected": {
+        "name": null,
+        "arguments": {}
+      },
+      "raw_output": "{\"name\":null,\"arguments\":{}}",
+      "parsed_output": {
+        "name": null,
+        "arguments": {}
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 331,
+      "output_tokens": 10,
+      "elapsed_seconds": 0.3727
+    }
+  ]
+}
