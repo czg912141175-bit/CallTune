@@ -1,0 +1,77 @@
+[
+  {
+    "name": "calculator",
+    "description": "计算两个数字的加减乘除",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "number"
+        },
+        "b": {
+          "type": "number"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide"
+          ]
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "weather_lookup",
+    "description": "根据城市名称查询天气",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "city"
+      ]
+    }
+  },
+  {
+    "name": "unit_converter",
+    "description": "在公里km和米m之间转换长度单位",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "from_unit": {
+          "type": "string",
+          "enum": [
+            "km",
+            "m"
+          ]
+        },
+        "to_unit": {
+          "type": "string",
+          "enum": [
+            "km",
+            "m"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "from_unit",
+        "to_unit"
+      ]
+    }
+  }
+]

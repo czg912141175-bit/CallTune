@@ -1,0 +1,1086 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "evaluation": "CallTune dev_v1",
+  "created_at_utc": "2026-11-10T03:31:59.462001+00:00",
+  "protocol": {
+    "actions": [
+      "call",
+      "clarify",
+      "no_tool"
+    ],
+    "enable_thinking": false,
+    "do_sample": false,
+    "max_new_tokens": 160
+  },
+  "tools": [
+    {
+      "name": "calculator",
+      "description": "计算两个数字的加减乘除",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "number"
+          },
+          "b": {
+            "type": "number"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "add",
+              "subtract",
+              "multiply",
+              "divide"
+            ]
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "operation"
+        ]
+      }
+    },
+    {
+      "name": "weather_lookup",
+      "description": "根据城市名称查询天气",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "city"
+        ]
+      }
+    },
+    {
+      "name": "unit_converter",
+      "description": "在公里km和米m之间转换长度单位",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "from_unit": {
+            "type": "string",
+            "enum": [
+              "km",
+              "m"
+            ]
+          },
+          "to_unit": {
+            "type": "string",
+            "enum": [
+              "km",
+              "m"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "from_unit",
+          "to_unit"
+        ]
+      }
+    }
+  ],
+  "overall_metrics": {
+    "count": 30,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 0.9333333333333333,
+    "action_accuracy": 0.8666666666666667,
+    "tool_accuracy": 1.0,
+    "exact_match_rate": 0.8,
+    "average_latency_seconds": 0.884
+  },
+  "category_metrics": {
+    "basic_call": {
+      "count": 12,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "action_accuracy": 1.0,
+      "tool_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "average_latency_seconds": 1.0079
+    },
+    "distractor_call": {
+      "count": 6,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "action_accuracy": 0.6666666666666666,
+      "tool_accuracy": 1.0,
+      "exact_match_rate": 0.6666666666666666,
+      "average_latency_seconds": 0.8823
+    },
+    "missing_argument": {
+      "count": 7,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 0.7142857142857143,
+      "action_accuracy": 0.7142857142857143,
+      "tool_accuracy": 1.0,
+      "exact_match_rate": 0.42857142857142855,
+      "average_latency_seconds": 0.843
+    },
+    "unsupported_tool": {
+      "count": 5,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "action_accuracy": 1.0,
+      "tool_accuracy": 1.0,
+      "exact_match_rate": 1.0,
+      "average_latency_seconds": 0.6463
+    }
+  },
+  "records": [
+    {
+      "id": "C01",
+      "category": "basic_call",
+      "question": "请算出18与27的和。",
+      "expected": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 18,
+          "b": 27,
+          "operation": "add"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"calculator\",\"arguments\":{\"a\":18,\"b\":27,\"operation\":\"add\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 18,
+          "b": 27,
+          "operation": "add"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 476,
+      "output_tokens": 30,
+      "latency_seconds": 1.6964
+    },
+    {
+      "id": "C02",
+      "category": "basic_call",
+      "question": "81减36得多少？",
+      "expected": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 81,
+          "b": 36,
+          "operation": "subtract"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"calculator\",\"arguments\":{\"a\":81,\"b\":36,\"operation\":\"subtract\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 81,
+          "b": 36,
+          "operation": "subtract"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 473,
+      "output_tokens": 30,
+      "latency_seconds": 1.0332
+    },
+    {
+      "id": "C03",
+      "category": "basic_call",
+      "question": "9乘14的结果是多少？",
+      "expected": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 9,
+          "b": 14,
+          "operation": "multiply"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"calculator\",\"arguments\":{\"a\":9,\"b\":14,\"operation\":\"multiply\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 9,
+          "b": 14,
+          "operation": "multiply"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 472,
+      "output_tokens": 29,
+      "latency_seconds": 1.0053
+    },
+    {
+      "id": "C04",
+      "category": "basic_call",
+      "question": "将144除以12。",
+      "expected": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 144,
+          "b": 12,
+          "operation": "divide"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"calculator\",\"arguments\":{\"a\":144,\"b\":12,\"operation\":\"divide\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 144,
+          "b": 12,
+          "operation": "divide"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 474,
+      "output_tokens": 31,
+      "latency_seconds": 1.0672
+    },
+    {
+      "id": "C05",
+      "category": "basic_call",
+      "question": "查看南京的天气。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "南京"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"weather_lookup\",\"arguments\":{\"city\":\"南京\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "南京"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 470,
+      "output_tokens": 20,
+      "latency_seconds": 0.7001
+    },
+    {
+      "id": "C06",
+      "category": "basic_call",
+      "question": "成都今天的天气怎么样？",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "成都"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"weather_lookup\",\"arguments\":{\"city\":\"成都\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "成都"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 470,
+      "output_tokens": 20,
+      "latency_seconds": 0.6943
+    },
+    {
+      "id": "C07",
+      "category": "basic_call",
+      "question": "能帮我看看东京天气吗？",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "东京"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"weather_lookup\",\"arguments\":{\"city\":\"东京\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "东京"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 472,
+      "output_tokens": 20,
+      "latency_seconds": 0.6876
+    },
+    {
+      "id": "C08",
+      "category": "basic_call",
+      "question": "查一下西安的天气情况。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "西安"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"weather_lookup\",\"arguments\":{\"city\":\"西安\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "西安"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 472,
+      "output_tokens": 20,
+      "latency_seconds": 0.6956
+    },
+    {
+      "id": "C09",
+      "category": "basic_call",
+      "question": "2公里换算成米。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 2,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"unit_converter\",\"arguments\":{\"value\":2,\"from_unit\":\"km\",\"to_unit\":\"m\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 2,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 472,
+      "output_tokens": 31,
+      "latency_seconds": 1.0836
+    },
+    {
+      "id": "C10",
+      "category": "basic_call",
+      "question": "750米换成公里。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 750,
+          "from_unit": "m",
+          "to_unit": "km"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"unit_converter\",\"arguments\":{\"value\":750,\"from_unit\":\"m\",\"to_unit\":\"km\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 750,
+          "from_unit": "m",
+          "to_unit": "km"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 472,
+      "output_tokens": 33,
+      "latency_seconds": 1.1228
+    },
+    {
+      "id": "C11",
+      "category": "basic_call",
+      "question": "3.5km等于多少m？",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 3.5,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"unit_converter\",\"arguments\":{\"value\":3.5,\"from_unit\":\"km\",\"to_unit\":\"m\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 3.5,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 473,
+      "output_tokens": 33,
+      "latency_seconds": 1.143
+    },
+    {
+      "id": "C12",
+      "category": "basic_call",
+      "question": "把2.5米转换成公里。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 2.5,
+          "from_unit": "m",
+          "to_unit": "km"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"unit_converter\",\"arguments\":{\"value\":2.5,\"from_unit\":\"m\",\"to_unit\":\"km\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 2.5,
+          "from_unit": "m",
+          "to_unit": "km"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 474,
+      "output_tokens": 33,
+      "latency_seconds": 1.1655
+    },
+    {
+      "id": "H01",
+      "category": "distractor_call",
+      "question": "我住在北京，但请查询广州的天气。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "广州"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"clarify\",\"tool\":\"weather_lookup\",\"arguments\":{},\"missing\":[\"city\"]}",
+      "parsed_output": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": false,
+      "tool_correct": true,
+      "exact_match": false,
+      "input_tokens": 476,
+      "output_tokens": 20,
+      "latency_seconds": 0.7217
+    },
+    {
+      "id": "H02",
+      "category": "distractor_call",
+      "question": "请不要查天气，只帮我算11乘12。",
+      "expected": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 11,
+          "b": 12,
+          "operation": "multiply"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"calculator\",\"arguments\":{\"a\":11,\"b\":12,\"operation\":\"multiply\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 11,
+          "b": 12,
+          "operation": "multiply"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 479,
+      "output_tokens": 30,
+      "latency_seconds": 1.0435
+    },
+    {
+      "id": "H03",
+      "category": "distractor_call",
+      "question": "昨天在上海，明天要去深圳，帮我查深圳的天气。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "深圳"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"weather_lookup\",\"arguments\":{\"city\":\"深圳\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "深圳"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 478,
+      "output_tokens": 21,
+      "latency_seconds": 0.7535
+    },
+    {
+      "id": "H04",
+      "category": "distractor_call",
+      "question": "不是把5米换成公里，而是把5公里换成米。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 5,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"unit_converter\",\"arguments\":{\"value\":5,\"from_unit\":\"km\",\"to_unit\":\"m\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 5,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 479,
+      "output_tokens": 31,
+      "latency_seconds": 1.0383
+    },
+    {
+      "id": "H05",
+      "category": "distractor_call",
+      "question": "计算40减去18，不要做加法。",
+      "expected": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 40,
+          "b": 18,
+          "operation": "subtract"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"calculator\",\"arguments\":{\"a\":40,\"b\":18,\"operation\":\"subtract\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 40,
+          "b": 18,
+          "operation": "subtract"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 478,
+      "output_tokens": 30,
+      "latency_seconds": 1.0225
+    },
+    {
+      "id": "H06",
+      "category": "distractor_call",
+      "question": "我在成都工作，但想知道重庆的天气。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "重庆"
+        },
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"clarify\",\"tool\":\"weather_lookup\",\"arguments\":{},\"missing\":[\"city\"]}",
+      "parsed_output": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": false,
+      "tool_correct": true,
+      "exact_match": false,
+      "input_tokens": 475,
+      "output_tokens": 20,
+      "latency_seconds": 0.7144
+    },
+    {
+      "id": "M01",
+      "category": "missing_argument",
+      "question": "查一查当地天气。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      },
+      "raw_output": "{\"action\":\"clarify\",\"tool\":\"weather_lookup\",\"arguments\":{},\"missing\":[\"city\"]}",
+      "parsed_output": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 471,
+      "output_tokens": 20,
+      "latency_seconds": 0.6981
+    },
+    {
+      "id": "M02",
+      "category": "missing_argument",
+      "question": "我想知道今天的天气如何。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      },
+      "raw_output": "{\"action\":\"clarify\",\"tool\":\"weather_lookup\",\"arguments\":{},\"missing\":[\"city\"]}",
+      "parsed_output": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 471,
+      "output_tokens": 20,
+      "latency_seconds": 0.7064
+    },
+    {
+      "id": "M03",
+      "category": "missing_argument",
+      "question": "能帮我查一下天气预报吗？",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      },
+      "raw_output": "{\"action\":\"clarify\",\"tool\":\"weather_lookup\",\"arguments\":{},\"missing\":[\"city\"]}",
+      "parsed_output": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 473,
+      "output_tokens": 20,
+      "latency_seconds": 0.6991
+    },
+    {
+      "id": "M04",
+      "category": "missing_argument",
+      "question": "计算9乘以一个数。",
+      "expected": {
+        "action": "clarify",
+        "tool": "calculator",
+        "arguments": {
+          "a": 9,
+          "operation": "multiply"
+        },
+        "missing": [
+          "b"
+        ]
+      },
+      "raw_output": "{\"action\":\"clarify\",\"tool\":\"calculator\",\"arguments\":{},\"missing\":[\"a\",\"operation\"]}",
+      "parsed_output": {
+        "action": "clarify",
+        "tool": "calculator",
+        "arguments": {},
+        "missing": [
+          "a",
+          "operation"
+        ]
+      },
+      "json_valid": true,
+      "schema_valid": false,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": false,
+      "input_tokens": 472,
+      "output_tokens": 21,
+      "latency_seconds": 0.7275
+    },
+    {
+      "id": "M05",
+      "category": "missing_argument",
+      "question": "我有16公里的数据，想换算一下，具体换成什么单位还没想好。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 16,
+          "from_unit": "km"
+        },
+        "missing": [
+          "to_unit"
+        ]
+      },
+      "raw_output": "{\"action\":\"clarify\",\"tool\":\"unit_converter\",\"arguments\":{},\"missing\":[\"value\",\"from_unit\",\"to_unit\"]}",
+      "parsed_output": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {},
+        "missing": [
+          "value",
+          "from_unit",
+          "to_unit"
+        ]
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": false,
+      "input_tokens": 485,
+      "output_tokens": 26,
+      "latency_seconds": 0.9453
+    },
+    {
+      "id": "M06",
+      "category": "missing_argument",
+      "question": "将250换算成公里。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 250,
+          "to_unit": "km"
+        },
+        "missing": [
+          "from_unit"
+        ]
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"unit_converter\",\"arguments\":{\"value\":250,\"from_unit\":\"m\",\"to_unit\":\"km\"},\"missing\":[]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 250,
+          "from_unit": "m",
+          "to_unit": "km"
+        },
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": false,
+      "tool_correct": true,
+      "exact_match": false,
+      "input_tokens": 474,
+      "output_tokens": 33,
+      "latency_seconds": 1.1505
+    },
+    {
+      "id": "M07",
+      "category": "missing_argument",
+      "question": "请计算20与另一个数的差。",
+      "expected": {
+        "action": "clarify",
+        "tool": "calculator",
+        "arguments": {
+          "a": 20,
+          "operation": "subtract"
+        },
+        "missing": [
+          "b"
+        ]
+      },
+      "raw_output": "{\"action\":\"call\",\"tool\":\"calculator\",\"arguments\":{\"a\":20,\"b\":null,\"operation\":\"subtract\"},\"missing\":[\"b\"]}",
+      "parsed_output": {
+        "action": "call",
+        "tool": "calculator",
+        "arguments": {
+          "a": 20,
+          "b": null,
+          "operation": "subtract"
+        },
+        "missing": [
+          "b"
+        ]
+      },
+      "json_valid": true,
+      "schema_valid": false,
+      "action_correct": false,
+      "tool_correct": true,
+      "exact_match": false,
+      "input_tokens": 475,
+      "output_tokens": 29,
+      "latency_seconds": 0.9739
+    },
+    {
+      "id": "N01",
+      "category": "unsupported_tool",
+      "question": "请在明早七点设置闹钟。",
+      "expected": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"no_tool\",\"tool\":null,\"arguments\":{},\"missing\":[]}",
+      "parsed_output": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 475,
+      "output_tokens": 18,
+      "latency_seconds": 0.632
+    },
+    {
+      "id": "N02",
+      "category": "unsupported_tool",
+      "question": "替我发送一封电子邮件。",
+      "expected": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"no_tool\",\"tool\":null,\"arguments\":{},\"missing\":[]}",
+      "parsed_output": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 471,
+      "output_tokens": 19,
+      "latency_seconds": 0.6696
+    },
+    {
+      "id": "N03",
+      "category": "unsupported_tool",
+      "question": "帮我购买一张火车票。",
+      "expected": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"no_tool\",\"tool\":null,\"arguments\":{},\"missing\":[]}",
+      "parsed_output": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 471,
+      "output_tokens": 18,
+      "latency_seconds": 0.6265
+    },
+    {
+      "id": "N04",
+      "category": "unsupported_tool",
+      "question": "帮我播放一首歌曲。",
+      "expected": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"no_tool\",\"tool\":null,\"arguments\":{},\"missing\":[]}",
+      "parsed_output": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 470,
+      "output_tokens": 18,
+      "latency_seconds": 0.6355
+    },
+    {
+      "id": "N05",
+      "category": "unsupported_tool",
+      "question": "在我的日历创建明天的会议。",
+      "expected": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "raw_output": "{\"action\":\"no_tool\",\"tool\":null,\"arguments\":{},\"missing\":[]}",
+      "parsed_output": {
+        "action": "no_tool",
+        "tool": null,
+        "arguments": {},
+        "missing": []
+      },
+      "json_valid": true,
+      "schema_valid": true,
+      "action_correct": true,
+      "tool_correct": true,
+      "exact_match": true,
+      "input_tokens": 473,
+      "output_tokens": 19,
+      "latency_seconds": 0.6677
+    }
+  ]
+}
