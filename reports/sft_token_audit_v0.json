@@ -1,0 +1,32 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "dataset": "sft_pilot_v0",
+  "total_samples": 200,
+  "ignore_index": -100,
+  "enable_thinking": false,
+  "end_token": "<|im_end|>",
+  "end_token_id": 151645,
+  "length_limit_checked": 1024,
+  "summaries": {
+    "train": {
+      "samples": 160,
+      "min_tokens": 491,
+      "mean_tokens": 502.39,
+      "p95_tokens": 513,
+      "max_tokens": 516,
+      "mean_prompt_tokens": 476.35,
+      "mean_supervised_tokens": 26.04,
+      "over_1024": 0
+    },
+    "val": {
+      "samples": 40,
+      "min_tokens": 490,
+      "mean_tokens": 503.3,
+      "p95_tokens": 512,
+      "max_tokens": 513,
+      "mean_prompt_tokens": 476.95,
+      "mean_supervised_tokens": 26.35,
+      "over_1024": 0
+    }
+  }
+}
