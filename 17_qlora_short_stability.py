@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 from datetime import datetime, timezone
 
-os.environ["HF_HUB_OFFLINE"] = "1"
 
 import torch
 from transformers import (
@@ -130,7 +129,7 @@ log.info("验证样本: %d", len(val_records))
 
 tokenizer = AutoTokenizer.from_pretrained(
     MODEL_NAME,
-    local_files_only=True
+    local_files_only=False
 )
 
 end_id = tokenizer.convert_tokens_to_ids(
@@ -222,7 +221,7 @@ quant_config = BitsAndBytesConfig(
 
 model = AutoModelForCausalLM.from_pretrained(
     MODEL_NAME,
-    local_files_only=True,
+    local_files_only=False,
     quantization_config=quant_config,
     device_map={"": 0},
     dtype=torch.float16
