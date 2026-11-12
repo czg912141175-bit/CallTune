@@ -36,12 +36,12 @@ VAL_FILE = DATA_DIR / "val_messages.jsonl"
 
 SAVE_DIR = (
     ROOT / "checkpoints"
-    / "calltune_sft_pilot_v0"
+    / "calltune_qlora_pilot_v1"
 )
 BEST_DIR = SAVE_DIR / "best_adapter"
 
 REPORT_DIR = ROOT / "reports"
-REPORT_PATH = REPORT_DIR / "qlora_pilot_v0.json"
+REPORT_PATH = REPORT_DIR / "qlora_pilot_v1.json"
 
 SEED = 42
 EPOCHS = 2
@@ -379,7 +379,7 @@ def evaluate(dataset):
         )
 
     return {
-        "loss": round(overall_loss, 6),
+        "loss": overall_loss,
         "supervised_tokens": total_tokens,
         "category_loss": category_losses
     }
@@ -457,8 +457,33 @@ for epoch in range(1, EPOCHS + 1):
         train_loss_sum += loss_value * n
         train_token_count += n
 
-        # 梯度累积
-        scaled_loss = loss / GRAD_ACCUM_STEPS
+        # ==========================================
+        # 按监督 Token 数进行梯度累积
+        # ==========================================
+
+        # 当前累积组的起始位置
+        group_start = (
+            (i - 1) // GRAD_ACCUM_STEPS
+        ) * GRAD_ACCUM_STEPS
+
+        # 当前累积组包含的训练样本索引
+        group_indices = indices[
+            group_start:group_start + GRAD_ACCUM_STEPS
+        ]
+
+        # 当前累积组的监督 Token 总数
+        group_token_count = sum(
+            train_data[j]["supervised_tokens"]
+            for j in group_indices
+        )
+
+        assert group_token_count > 0
+
+        # 按监督 Token 数加权
+        scaled_loss = loss * (
+            n / group_token_count
+        )
+
         scaled_loss.backward()
 
         if i % GRAD_ACCUM_STEPS == 0:
@@ -568,7 +593,7 @@ peak_memory = (
 )
 
 report = {
-    "experiment": "calltune_qlora_pilot_v0",
+    "experiment": "calltune_qlora_pilot_v1",
     "model": MODEL_NAME,
     "created_at_utc": datetime.now(
         timezone.utc
