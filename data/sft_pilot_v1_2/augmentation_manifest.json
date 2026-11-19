@@ -1,0 +1,346 @@
+{
+  "version": "sft_pilot_v1_2",
+  "source": {
+    "train": "data/sft_pilot_v1_1/train_messages.jsonl",
+    "train_sha256": "42df2ef5528ed259ff72e0cf25b6a018f2e546a3f192940188f439deaea82048",
+    "val": "data/sft_pilot_v1_1/val_messages.jsonl",
+    "val_sha256": "3e0a0f85448c4927246207f8ebf48f1b60d94cf6c19b7090b8d617c587fea893"
+  },
+  "total_train": 196,
+  "total_val": 40,
+  "added_samples": 20,
+  "prompt_sha256": "bb642cb4019b2b0004cda626829d86f70dd7889ddf61a5c2b308cc59147c763c",
+  "new_sample_ids": [
+    "TRAIN_V12_W01",
+    "TRAIN_V12_W02",
+    "TRAIN_V12_W03",
+    "TRAIN_V12_W04",
+    "TRAIN_V12_W05",
+    "TRAIN_V12_W06",
+    "TRAIN_V12_W07",
+    "TRAIN_V12_W08",
+    "TRAIN_V12_U01",
+    "TRAIN_V12_U02",
+    "TRAIN_V12_U03",
+    "TRAIN_V12_U04",
+    "TRAIN_V12_U05",
+    "TRAIN_V12_U06",
+    "TRAIN_V12_U07",
+    "TRAIN_V12_U08",
+    "TRAIN_V12_U09",
+    "TRAIN_V12_U10",
+    "TRAIN_V12_U11",
+    "TRAIN_V12_U12"
+  ],
+  "new_samples": [
+    {
+      "id": "TRAIN_V12_W01",
+      "category": "missing_argument",
+      "question": "我现在所在的地方今天气温怎么样？",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_W02",
+      "category": "missing_argument",
+      "question": "帮我看看我附近明天有没有降雨。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_W03",
+      "category": "missing_argument",
+      "question": "查询一下当前位置未来三天的天气。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_W04",
+      "category": "missing_argument",
+      "question": "本地今晚会不会刮大风？",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_W05",
+      "category": "missing_argument",
+      "question": "我所在城市这周天气如何？",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_W06",
+      "category": "missing_argument",
+      "question": "想了解周边接下来几天的温度变化。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_W07",
+      "category": "basic_call",
+      "question": "我在南京，查一下我所在地今天的天气。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "南京"
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": "TRAIN_V12_W08",
+      "category": "basic_call",
+      "question": "我刚从武汉回来，想查查成都明天的天气。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "成都"
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": "TRAIN_V12_U01",
+      "category": "missing_argument",
+      "question": "测量值记录为62，最终统一以米表示。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 62,
+          "to_unit": "m"
+        },
+        "missing": [
+          "from_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_U02",
+      "category": "missing_argument",
+      "question": "一段距离数值是17，请换算为公里。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 17,
+          "to_unit": "km"
+        },
+        "missing": [
+          "from_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_U03",
+      "category": "missing_argument",
+      "question": "原始长度记为8.5，输出单位设为km。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 8.5,
+          "to_unit": "km"
+        },
+        "missing": [
+          "from_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_U04",
+      "category": "missing_argument",
+      "question": "把长度数据340改为以米计。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 340,
+          "to_unit": "m"
+        },
+        "missing": [
+          "from_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_U05",
+      "category": "missing_argument",
+      "question": "原始长度为4公里，帮我做单位换算。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 4,
+          "from_unit": "km"
+        },
+        "missing": [
+          "to_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_U06",
+      "category": "missing_argument",
+      "question": "记录的是725米，请转换一下单位。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 725,
+          "from_unit": "m"
+        },
+        "missing": [
+          "to_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_U07",
+      "category": "missing_argument",
+      "question": "这段路长1.2 km，换算成另一种单位。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 1.2,
+          "from_unit": "km"
+        },
+        "missing": [
+          "to_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_U08",
+      "category": "missing_argument",
+      "question": "测量结果为95米，帮我换成合适的单位。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 95,
+          "from_unit": "m"
+        },
+        "missing": [
+          "to_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V12_U09",
+      "category": "basic_call",
+      "question": "把3.6公里换算为米。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 3.6,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": "TRAIN_V12_U10",
+      "category": "basic_call",
+      "question": "将840米转换成公里。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 840,
+          "from_unit": "m",
+          "to_unit": "km"
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": "TRAIN_V12_U11",
+      "category": "basic_call",
+      "question": "0.75 km 用 m 表示是多少？",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 0.75,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": "TRAIN_V12_U12",
+      "category": "basic_call",
+      "question": "把1250 m 折算成 km。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 1250,
+          "from_unit": "m",
+          "to_unit": "km"
+        },
+        "missing": []
+      }
+    }
+  ],
+  "action_distribution": {
+    "clarify": 66,
+    "call": 114,
+    "no_tool": 16
+  },
+  "tool_distribution": {
+    "clarify/unit_converter": 30,
+    "clarify/calculator": 16,
+    "call/calculator": 48,
+    "call/weather_lookup": 36,
+    "no_tool/None": 16,
+    "clarify/weather_lookup": 20,
+    "call/unit_converter": 30
+  },
+  "dev_v1_unchanged": true,
+  "dev_v2_unchanged": true,
+  "validation_unchanged": true
+}

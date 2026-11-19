@@ -1,0 +1,1432 @@
+{
+  "experiment": "calltune_dev_v3_base_qlora_v1_qlora_v2",
+  "created_at_utc": "2026-11-16T08:18:40.985499+00:00",
+  "run_id": "20261116_161653_838281",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapters": {
+    "qlora_v1": "checkpoints/calltune_qlora_pilot_v1/best_adapter",
+    "qlora_v2": "checkpoints/calltune_qlora_pilot_v2/best_adapter"
+  },
+  "dataset": {
+    "name": "dev_v3_generalization",
+    "samples": 24,
+    "categories": {
+      "missing_argument": 12,
+      "basic_call": 8,
+      "unsupported_tool": 4
+    },
+    "expected_actions": {
+      "clarify": 12,
+      "call": 8,
+      "no_tool": 4
+    },
+    "path": "data/eval/dev_v3_generalization.jsonl",
+    "sha256": "849f9930112497d1009c05eb4bf763d6d193d37f92f4c99b3377efd32bbe9336"
+  },
+  "data_integrity": {
+    "v0_train_samples": 160,
+    "v0_val_samples": 40,
+    "v1_1_train_samples": 176,
+    "v1_1_val_samples": 40,
+    "v1_2_train_samples": 196,
+    "v1_2_val_samples": 40,
+    "dev_v1_samples": 30,
+    "dev_v2_samples": 12,
+    "dev_v3_samples": 24,
+    "v1_2_data_used_for_leakage_audit_only": true,
+    "prompt_identical_across_v0_v1_1_v1_2": true,
+    "prompt_sha256": "bb642cb4019b2b0004cda626829d86f70dd7889ddf61a5c2b308cc59147c763c",
+    "dev_v3_ids_unique": true,
+    "dev_v3_ids_disjoint_from_historical_data": true,
+    "dev_v3_questions_exactly_disjoint_from_historical_data": true,
+    "dev_v3_questions_normalized_disjoint_from_historical_data": true
+  },
+  "protocol": {
+    "system_prompt_source": "data/sft_pilot_v0/train_messages.jsonl",
+    "cross_version_prompt_verified_against": [
+      "data/sft_pilot_v1_1/train_messages.jsonl",
+      "data/sft_pilot_v1_2/train_messages.jsonl"
+    ],
+    "system_prompt_sha256": "bb642cb4019b2b0004cda626829d86f70dd7889ddf61a5c2b308cc59147c763c",
+    "enable_thinking": false,
+    "max_new_tokens": 96,
+    "do_sample": false,
+    "pad_token_id": 151645,
+    "eos_token_id": 151645,
+    "quantization": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "evaluation_metrics": [
+      "json_validity",
+      "protocol_validity",
+      "action_accuracy",
+      "tool_accuracy",
+      "argument_accuracy",
+      "missing_accuracy",
+      "exact_match"
+    ],
+    "protocol_validation_reused_from": "23_evaluate_dev_v2_three_models.py"
+  },
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "base": {
+      "total_seconds": 23.265,
+      "average_seconds": 0.9694,
+      "peak_memory_gb": 1.377
+    },
+    "qlora_v1": {
+      "total_seconds": 38.032,
+      "average_seconds": 1.5846,
+      "peak_memory_gb": 1.41
+    },
+    "qlora_v2": {
+      "total_seconds": 37.853,
+      "average_seconds": 1.5772,
+      "peak_memory_gb": 1.443
+    }
+  },
+  "models": {
+    "base": {
+      "samples": 24,
+      "metrics": {
+        "json_validity": {
+          "correct": 24,
+          "total": 24,
+          "accuracy": 1.0
+        },
+        "protocol_validity": {
+          "correct": 24,
+          "total": 24,
+          "accuracy": 1.0
+        },
+        "action_accuracy": {
+          "correct": 9,
+          "total": 24,
+          "accuracy": 0.375
+        },
+        "tool_accuracy": {
+          "correct": 15,
+          "total": 24,
+          "accuracy": 0.625
+        },
+        "argument_accuracy": {
+          "correct": 11,
+          "total": 24,
+          "accuracy": 0.458333
+        },
+        "missing_accuracy": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5
+        },
+        "exact_match": {
+          "correct": 9,
+          "total": 24,
+          "accuracy": 0.375
+        }
+      },
+      "categories": {
+        "basic_call": {
+          "samples": 8,
+          "metrics": {
+            "json_validity": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "action_accuracy": {
+              "correct": 3,
+              "total": 8,
+              "accuracy": 0.375
+            },
+            "tool_accuracy": {
+              "correct": 5,
+              "total": 8,
+              "accuracy": 0.625
+            },
+            "argument_accuracy": {
+              "correct": 3,
+              "total": 8,
+              "accuracy": 0.375
+            },
+            "missing_accuracy": {
+              "correct": 6,
+              "total": 8,
+              "accuracy": 0.75
+            },
+            "exact_match": {
+              "correct": 3,
+              "total": 8,
+              "accuracy": 0.375
+            }
+          }
+        },
+        "missing_argument": {
+          "samples": 12,
+          "metrics": {
+            "json_validity": {
+              "correct": 12,
+              "total": 12,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 12,
+              "total": 12,
+              "accuracy": 1.0
+            },
+            "action_accuracy": {
+              "correct": 2,
+              "total": 12,
+              "accuracy": 0.166667
+            },
+            "tool_accuracy": {
+              "correct": 6,
+              "total": 12,
+              "accuracy": 0.5
+            },
+            "argument_accuracy": {
+              "correct": 4,
+              "total": 12,
+              "accuracy": 0.333333
+            },
+            "missing_accuracy": {
+              "correct": 2,
+              "total": 12,
+              "accuracy": 0.166667
+            },
+            "exact_match": {
+              "correct": 2,
+              "total": 12,
+              "accuracy": 0.166667
+            }
+          }
+        },
+        "unsupported_tool": {
+          "samples": 4,
+          "metrics": {
+            "json_validity": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "action_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "tool_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "argument_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "missing_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "exact_match": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        }
+      },
+      "total_latency_seconds": 23.217
+    },
+    "qlora_v1": {
+      "samples": 24,
+      "metrics": {
+        "json_validity": {
+          "correct": 24,
+          "total": 24,
+          "accuracy": 1.0
+        },
+        "protocol_validity": {
+          "correct": 24,
+          "total": 24,
+          "accuracy": 1.0
+        },
+        "action_accuracy": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5
+        },
+        "tool_accuracy": {
+          "correct": 22,
+          "total": 24,
+          "accuracy": 0.916667
+        },
+        "argument_accuracy": {
+          "correct": 14,
+          "total": 24,
+          "accuracy": 0.583333
+        },
+        "missing_accuracy": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5
+        },
+        "exact_match": {
+          "correct": 12,
+          "total": 24,
+          "accuracy": 0.5
+        }
+      },
+      "categories": {
+        "basic_call": {
+          "samples": 8,
+          "metrics": {
+            "json_validity": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "action_accuracy": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "tool_accuracy": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "argument_accuracy": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "missing_accuracy": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "exact_match": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "missing_argument": {
+          "samples": 12,
+          "metrics": {
+            "json_validity": {
+              "correct": 12,
+              "total": 12,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 12,
+              "total": 12,
+              "accuracy": 1.0
+            },
+            "action_accuracy": {
+              "correct": 0,
+              "total": 12,
+              "accuracy": 0.0
+            },
+            "tool_accuracy": {
+              "correct": 10,
+              "total": 12,
+              "accuracy": 0.833333
+            },
+            "argument_accuracy": {
+              "correct": 2,
+              "total": 12,
+              "accuracy": 0.166667
+            },
+            "missing_accuracy": {
+              "correct": 0,
+              "total": 12,
+              "accuracy": 0.0
+            },
+            "exact_match": {
+              "correct": 0,
+              "total": 12,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "unsupported_tool": {
+          "samples": 4,
+          "metrics": {
+            "json_validity": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "action_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "tool_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "argument_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "missing_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "exact_match": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        }
+      },
+      "total_latency_seconds": 38.001
+    },
+    "qlora_v2": {
+      "samples": 24,
+      "metrics": {
+        "json_validity": {
+          "correct": 24,
+          "total": 24,
+          "accuracy": 1.0
+        },
+        "protocol_validity": {
+          "correct": 19,
+          "total": 24,
+          "accuracy": 0.791667
+        },
+        "action_accuracy": {
+          "correct": 22,
+          "total": 24,
+          "accuracy": 0.916667
+        },
+        "tool_accuracy": {
+          "correct": 24,
+          "total": 24,
+          "accuracy": 1.0
+        },
+        "argument_accuracy": {
+          "correct": 18,
+          "total": 24,
+          "accuracy": 0.75
+        },
+        "missing_accuracy": {
+          "correct": 18,
+          "total": 24,
+          "accuracy": 0.75
+        },
+        "exact_match": {
+          "correct": 17,
+          "total": 24,
+          "accuracy": 0.708333
+        }
+      },
+      "categories": {
+        "basic_call": {
+          "samples": 8,
+          "metrics": {
+            "json_validity": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 7,
+              "total": 8,
+              "accuracy": 0.875
+            },
+            "action_accuracy": {
+              "correct": 7,
+              "total": 8,
+              "accuracy": 0.875
+            },
+            "tool_accuracy": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "argument_accuracy": {
+              "correct": 8,
+              "total": 8,
+              "accuracy": 1.0
+            },
+            "missing_accuracy": {
+              "correct": 7,
+              "total": 8,
+              "accuracy": 0.875
+            },
+            "exact_match": {
+              "correct": 7,
+              "total": 8,
+              "accuracy": 0.875
+            }
+          }
+        },
+        "missing_argument": {
+          "samples": 12,
+          "metrics": {
+            "json_validity": {
+              "correct": 12,
+              "total": 12,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 8,
+              "total": 12,
+              "accuracy": 0.666667
+            },
+            "action_accuracy": {
+              "correct": 11,
+              "total": 12,
+              "accuracy": 0.916667
+            },
+            "tool_accuracy": {
+              "correct": 12,
+              "total": 12,
+              "accuracy": 1.0
+            },
+            "argument_accuracy": {
+              "correct": 6,
+              "total": 12,
+              "accuracy": 0.5
+            },
+            "missing_accuracy": {
+              "correct": 7,
+              "total": 12,
+              "accuracy": 0.583333
+            },
+            "exact_match": {
+              "correct": 6,
+              "total": 12,
+              "accuracy": 0.5
+            }
+          }
+        },
+        "unsupported_tool": {
+          "samples": 4,
+          "metrics": {
+            "json_validity": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "protocol_validity": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "action_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "tool_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "argument_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "missing_accuracy": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "exact_match": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        }
+      },
+      "total_latency_seconds": 37.822
+    }
+  },
+  "comparison": {
+    "json_validity": {
+      "base_accuracy": 1.0,
+      "qlora_v1_accuracy": 1.0,
+      "qlora_v2_accuracy": 1.0,
+      "v1_vs_base_improvement_pp": 0.0,
+      "v2_vs_base_improvement_pp": 0.0,
+      "v2_vs_v1_improvement_pp": 0.0
+    },
+    "protocol_validity": {
+      "base_accuracy": 1.0,
+      "qlora_v1_accuracy": 1.0,
+      "qlora_v2_accuracy": 0.791667,
+      "v1_vs_base_improvement_pp": 0.0,
+      "v2_vs_base_improvement_pp": -20.83,
+      "v2_vs_v1_improvement_pp": -20.83
+    },
+    "action_accuracy": {
+      "base_accuracy": 0.375,
+      "qlora_v1_accuracy": 0.5,
+      "qlora_v2_accuracy": 0.916667,
+      "v1_vs_base_improvement_pp": 12.5,
+      "v2_vs_base_improvement_pp": 54.17,
+      "v2_vs_v1_improvement_pp": 41.67
+    },
+    "tool_accuracy": {
+      "base_accuracy": 0.625,
+      "qlora_v1_accuracy": 0.916667,
+      "qlora_v2_accuracy": 1.0,
+      "v1_vs_base_improvement_pp": 29.17,
+      "v2_vs_base_improvement_pp": 37.5,
+      "v2_vs_v1_improvement_pp": 8.33
+    },
+    "argument_accuracy": {
+      "base_accuracy": 0.458333,
+      "qlora_v1_accuracy": 0.583333,
+      "qlora_v2_accuracy": 0.75,
+      "v1_vs_base_improvement_pp": 12.5,
+      "v2_vs_base_improvement_pp": 29.17,
+      "v2_vs_v1_improvement_pp": 16.67
+    },
+    "missing_accuracy": {
+      "base_accuracy": 0.5,
+      "qlora_v1_accuracy": 0.5,
+      "qlora_v2_accuracy": 0.75,
+      "v1_vs_base_improvement_pp": 0.0,
+      "v2_vs_base_improvement_pp": 25.0,
+      "v2_vs_v1_improvement_pp": 25.0
+    },
+    "exact_match": {
+      "base_accuracy": 0.375,
+      "qlora_v1_accuracy": 0.5,
+      "qlora_v2_accuracy": 0.708333,
+      "v1_vs_base_improvement_pp": 12.5,
+      "v2_vs_base_improvement_pp": 33.33,
+      "v2_vs_v1_improvement_pp": 20.83
+    }
+  },
+  "category_exact_match_comparison": {
+    "basic_call": {
+      "base": {
+        "correct": 3,
+        "total": 8,
+        "accuracy": 0.375
+      },
+      "qlora_v1": {
+        "correct": 8,
+        "total": 8,
+        "accuracy": 1.0
+      },
+      "qlora_v2": {
+        "correct": 7,
+        "total": 8,
+        "accuracy": 0.875
+      }
+    },
+    "missing_argument": {
+      "base": {
+        "correct": 2,
+        "total": 12,
+        "accuracy": 0.166667
+      },
+      "qlora_v1": {
+        "correct": 0,
+        "total": 12,
+        "accuracy": 0.0
+      },
+      "qlora_v2": {
+        "correct": 6,
+        "total": 12,
+        "accuracy": 0.5
+      }
+    },
+    "unsupported_tool": {
+      "base": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1.0
+      },
+      "qlora_v1": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1.0
+      },
+      "qlora_v2": {
+        "correct": 4,
+        "total": 4,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "sample_transitions": {
+    "json_validity": {
+      "base_to_v1": {
+        "improved_count": 0,
+        "improved_ids": [],
+        "regressed_count": 0,
+        "regressed_ids": [],
+        "unchanged_count": 24,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "base_to_v2": {
+        "improved_count": 0,
+        "improved_ids": [],
+        "regressed_count": 0,
+        "regressed_ids": [],
+        "unchanged_count": 24,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "v1_to_v2": {
+        "improved_count": 0,
+        "improved_ids": [],
+        "regressed_count": 0,
+        "regressed_ids": [],
+        "unchanged_count": 24,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      }
+    },
+    "protocol_validity": {
+      "base_to_v1": {
+        "improved_count": 0,
+        "improved_ids": [],
+        "regressed_count": 0,
+        "regressed_ids": [],
+        "unchanged_count": 24,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "base_to_v2": {
+        "improved_count": 0,
+        "improved_ids": [],
+        "regressed_count": 5,
+        "regressed_ids": [
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U04",
+          "DEV_V3_U08",
+          "DEV_V3_U12"
+        ],
+        "unchanged_count": 19,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U03",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "v1_to_v2": {
+        "improved_count": 0,
+        "improved_ids": [],
+        "regressed_count": 5,
+        "regressed_ids": [
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U04",
+          "DEV_V3_U08",
+          "DEV_V3_U12"
+        ],
+        "unchanged_count": 19,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U03",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      }
+    },
+    "action_accuracy": {
+      "base_to_v1": {
+        "improved_count": 5,
+        "improved_ids": [
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_U10",
+          "DEV_V3_U12"
+        ],
+        "regressed_count": 2,
+        "regressed_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W03"
+        ],
+        "unchanged_count": 17,
+        "unchanged_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "base_to_v2": {
+        "improved_count": 14,
+        "improved_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U10"
+        ],
+        "regressed_count": 1,
+        "regressed_ids": [
+          "DEV_V3_W01"
+        ],
+        "unchanged_count": 9,
+        "unchanged_ids": [
+          "DEV_V3_W03",
+          "DEV_V3_W08",
+          "DEV_V3_U09",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "v1_to_v2": {
+        "improved_count": 11,
+        "improved_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08"
+        ],
+        "regressed_count": 1,
+        "regressed_ids": [
+          "DEV_V3_U12"
+        ],
+        "unchanged_count": 12,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      }
+    },
+    "tool_accuracy": {
+      "base_to_v1": {
+        "improved_count": 7,
+        "improved_ids": [
+          "DEV_V3_W07",
+          "DEV_V3_U01",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U08",
+          "DEV_V3_U10",
+          "DEV_V3_U12"
+        ],
+        "regressed_count": 0,
+        "regressed_ids": [],
+        "unchanged_count": 17,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W08",
+          "DEV_V3_U02",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U09",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "base_to_v2": {
+        "improved_count": 9,
+        "improved_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W07",
+          "DEV_V3_U01",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U08",
+          "DEV_V3_U10",
+          "DEV_V3_U12"
+        ],
+        "regressed_count": 0,
+        "regressed_ids": [],
+        "unchanged_count": 15,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W03",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W08",
+          "DEV_V3_U02",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U09",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "v1_to_v2": {
+        "improved_count": 2,
+        "improved_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04"
+        ],
+        "regressed_count": 0,
+        "regressed_ids": [],
+        "unchanged_count": 22,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W03",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      }
+    },
+    "argument_accuracy": {
+      "base_to_v1": {
+        "improved_count": 5,
+        "improved_ids": [
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_U10",
+          "DEV_V3_U12"
+        ],
+        "regressed_count": 2,
+        "regressed_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W03"
+        ],
+        "unchanged_count": 17,
+        "unchanged_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "base_to_v2": {
+        "improved_count": 8,
+        "improved_ids": [
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U10",
+          "DEV_V3_U12"
+        ],
+        "regressed_count": 1,
+        "regressed_ids": [
+          "DEV_V3_W01"
+        ],
+        "unchanged_count": 15,
+        "unchanged_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "v1_to_v2": {
+        "improved_count": 4,
+        "improved_ids": [
+          "DEV_V3_W03",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07"
+        ],
+        "regressed_count": 0,
+        "regressed_ids": [],
+        "unchanged_count": 20,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      }
+    },
+    "missing_accuracy": {
+      "base_to_v1": {
+        "improved_count": 2,
+        "improved_ids": [
+          "DEV_V3_W05",
+          "DEV_V3_W06"
+        ],
+        "regressed_count": 2,
+        "regressed_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W03"
+        ],
+        "unchanged_count": 20,
+        "unchanged_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "base_to_v2": {
+        "improved_count": 8,
+        "improved_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08"
+        ],
+        "regressed_count": 2,
+        "regressed_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_U12"
+        ],
+        "unchanged_count": 14,
+        "unchanged_ids": [
+          "DEV_V3_W03",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "v1_to_v2": {
+        "improved_count": 7,
+        "improved_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08"
+        ],
+        "regressed_count": 1,
+        "regressed_ids": [
+          "DEV_V3_U12"
+        ],
+        "unchanged_count": 16,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      }
+    },
+    "exact_match": {
+      "base_to_v1": {
+        "improved_count": 5,
+        "improved_ids": [
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_U10",
+          "DEV_V3_U12"
+        ],
+        "regressed_count": 2,
+        "regressed_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W03"
+        ],
+        "unchanged_count": 17,
+        "unchanged_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "base_to_v2": {
+        "improved_count": 9,
+        "improved_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W04",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07",
+          "DEV_V3_U10"
+        ],
+        "regressed_count": 1,
+        "regressed_ids": [
+          "DEV_V3_W01"
+        ],
+        "unchanged_count": 14,
+        "unchanged_ids": [
+          "DEV_V3_W03",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U11",
+          "DEV_V3_U12",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      },
+      "v1_to_v2": {
+        "improved_count": 6,
+        "improved_ids": [
+          "DEV_V3_W02",
+          "DEV_V3_W03",
+          "DEV_V3_W04",
+          "DEV_V3_U05",
+          "DEV_V3_U06",
+          "DEV_V3_U07"
+        ],
+        "regressed_count": 1,
+        "regressed_ids": [
+          "DEV_V3_U12"
+        ],
+        "unchanged_count": 17,
+        "unchanged_ids": [
+          "DEV_V3_W01",
+          "DEV_V3_W05",
+          "DEV_V3_W06",
+          "DEV_V3_W07",
+          "DEV_V3_W08",
+          "DEV_V3_U01",
+          "DEV_V3_U02",
+          "DEV_V3_U03",
+          "DEV_V3_U04",
+          "DEV_V3_U08",
+          "DEV_V3_U09",
+          "DEV_V3_U10",
+          "DEV_V3_U11",
+          "DEV_V3_N01",
+          "DEV_V3_N02",
+          "DEV_V3_N03",
+          "DEV_V3_N04"
+        ]
+      }
+    }
+  },
+  "output": {
+    "run_dir": "reports/eval_dev_v3_three_models_20261116_161653_838281",
+    "csv": "reports/eval_dev_v3_three_models_20261116_161653_838281/three_model_comparison.csv",
+    "records_dir": "reports/eval_dev_v3_three_models_20261116_161653_838281/records"
+  }
+}

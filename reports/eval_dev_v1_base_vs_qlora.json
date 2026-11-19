@@ -1,0 +1,486 @@
+{
+  "experiment": "calltune_dev_v1_base_vs_qlora_v1",
+  "created_at_utc": "2026-11-12T09:25:15.837069+00:00",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter_path": "checkpoints/calltune_qlora_pilot_v1/best_adapter",
+  "dataset": {
+    "name": "dev_v1",
+    "samples": 30,
+    "categories": {
+      "basic_call": 12,
+      "distractor_call": 6,
+      "missing_argument": 7,
+      "unsupported_tool": 5
+    },
+    "path": "data/eval/dev_v1.jsonl"
+  },
+  "protocol": {
+    "system_prompt_source": "data/sft_pilot_v0/train_messages.jsonl",
+    "train_val_prompt_identical": true,
+    "system_prompt_sha256": "bb642cb4019b2b0004cda626829d86f70dd7889ddf61a5c2b308cc59147c763c",
+    "enable_thinking": false,
+    "max_new_tokens": 96,
+    "do_sample": false,
+    "pad_token_id": 151645,
+    "eos_token_id": 151645,
+    "quantization": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16"
+  },
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "base": {
+      "total_seconds": 27.719,
+      "average_seconds": 0.924,
+      "peak_memory_gb": 1.377
+    },
+    "qlora": {
+      "total_seconds": 44.348,
+      "average_seconds": 1.4783,
+      "peak_memory_gb": 1.41
+    }
+  },
+  "base": {
+    "samples": 30,
+    "metrics": {
+      "json_validity": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1.0
+      },
+      "protocol_validity": {
+        "correct": 29,
+        "total": 30,
+        "accuracy": 0.966667
+      },
+      "action_accuracy": {
+        "correct": 21,
+        "total": 30,
+        "accuracy": 0.7
+      },
+      "tool_accuracy": {
+        "correct": 29,
+        "total": 30,
+        "accuracy": 0.966667
+      },
+      "argument_accuracy": {
+        "correct": 21,
+        "total": 30,
+        "accuracy": 0.7
+      },
+      "missing_accuracy": {
+        "correct": 21,
+        "total": 30,
+        "accuracy": 0.7
+      },
+      "exact_match": {
+        "correct": 20,
+        "total": 30,
+        "accuracy": 0.666667
+      }
+    },
+    "categories": {
+      "basic_call": {
+        "samples": 12,
+        "metrics": {
+          "json_validity": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "protocol_validity": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "action_accuracy": {
+            "correct": 8,
+            "total": 12,
+            "accuracy": 0.666667
+          },
+          "tool_accuracy": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "argument_accuracy": {
+            "correct": 8,
+            "total": 12,
+            "accuracy": 0.666667
+          },
+          "missing_accuracy": {
+            "correct": 8,
+            "total": 12,
+            "accuracy": 0.666667
+          },
+          "exact_match": {
+            "correct": 8,
+            "total": 12,
+            "accuracy": 0.666667
+          }
+        }
+      },
+      "distractor_call": {
+        "samples": 6,
+        "metrics": {
+          "json_validity": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "protocol_validity": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "action_accuracy": {
+            "correct": 4,
+            "total": 6,
+            "accuracy": 0.666667
+          },
+          "tool_accuracy": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "argument_accuracy": {
+            "correct": 4,
+            "total": 6,
+            "accuracy": 0.666667
+          },
+          "missing_accuracy": {
+            "correct": 4,
+            "total": 6,
+            "accuracy": 0.666667
+          },
+          "exact_match": {
+            "correct": 4,
+            "total": 6,
+            "accuracy": 0.666667
+          }
+        }
+      },
+      "missing_argument": {
+        "samples": 7,
+        "metrics": {
+          "json_validity": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0
+          },
+          "protocol_validity": {
+            "correct": 6,
+            "total": 7,
+            "accuracy": 0.857143
+          },
+          "action_accuracy": {
+            "correct": 4,
+            "total": 7,
+            "accuracy": 0.571429
+          },
+          "tool_accuracy": {
+            "correct": 6,
+            "total": 7,
+            "accuracy": 0.857143
+          },
+          "argument_accuracy": {
+            "correct": 4,
+            "total": 7,
+            "accuracy": 0.571429
+          },
+          "missing_accuracy": {
+            "correct": 4,
+            "total": 7,
+            "accuracy": 0.571429
+          },
+          "exact_match": {
+            "correct": 3,
+            "total": 7,
+            "accuracy": 0.428571
+          }
+        }
+      },
+      "unsupported_tool": {
+        "samples": 5,
+        "metrics": {
+          "json_validity": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "protocol_validity": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "action_accuracy": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "tool_accuracy": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "argument_accuracy": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "missing_accuracy": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "exact_match": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    "total_latency_seconds": 27.655
+  },
+  "qlora": {
+    "samples": 30,
+    "metrics": {
+      "json_validity": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1.0
+      },
+      "protocol_validity": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1.0
+      },
+      "action_accuracy": {
+        "correct": 26,
+        "total": 30,
+        "accuracy": 0.866667
+      },
+      "tool_accuracy": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1.0
+      },
+      "argument_accuracy": {
+        "correct": 26,
+        "total": 30,
+        "accuracy": 0.866667
+      },
+      "missing_accuracy": {
+        "correct": 26,
+        "total": 30,
+        "accuracy": 0.866667
+      },
+      "exact_match": {
+        "correct": 26,
+        "total": 30,
+        "accuracy": 0.866667
+      }
+    },
+    "categories": {
+      "basic_call": {
+        "samples": 12,
+        "metrics": {
+          "json_validity": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "protocol_validity": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "action_accuracy": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "tool_accuracy": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "argument_accuracy": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "missing_accuracy": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          },
+          "exact_match": {
+            "correct": 12,
+            "total": 12,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "distractor_call": {
+        "samples": 6,
+        "metrics": {
+          "json_validity": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "protocol_validity": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "action_accuracy": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "tool_accuracy": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "argument_accuracy": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "missing_accuracy": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "exact_match": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "missing_argument": {
+        "samples": 7,
+        "metrics": {
+          "json_validity": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0
+          },
+          "protocol_validity": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0
+          },
+          "action_accuracy": {
+            "correct": 3,
+            "total": 7,
+            "accuracy": 0.428571
+          },
+          "tool_accuracy": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0
+          },
+          "argument_accuracy": {
+            "correct": 3,
+            "total": 7,
+            "accuracy": 0.428571
+          },
+          "missing_accuracy": {
+            "correct": 3,
+            "total": 7,
+            "accuracy": 0.428571
+          },
+          "exact_match": {
+            "correct": 3,
+            "total": 7,
+            "accuracy": 0.428571
+          }
+        }
+      },
+      "unsupported_tool": {
+        "samples": 5,
+        "metrics": {
+          "json_validity": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "protocol_validity": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "action_accuracy": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "tool_accuracy": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "argument_accuracy": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "missing_accuracy": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          },
+          "exact_match": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    "total_latency_seconds": 44.306
+  },
+  "comparison": {
+    "json_validity": {
+      "base_accuracy": 1.0,
+      "qlora_accuracy": 1.0,
+      "improvement_pp": 0.0
+    },
+    "protocol_validity": {
+      "base_accuracy": 0.966667,
+      "qlora_accuracy": 1.0,
+      "improvement_pp": 3.33
+    },
+    "action_accuracy": {
+      "base_accuracy": 0.7,
+      "qlora_accuracy": 0.866667,
+      "improvement_pp": 16.67
+    },
+    "tool_accuracy": {
+      "base_accuracy": 0.966667,
+      "qlora_accuracy": 1.0,
+      "improvement_pp": 3.33
+    },
+    "argument_accuracy": {
+      "base_accuracy": 0.7,
+      "qlora_accuracy": 0.866667,
+      "improvement_pp": 16.67
+    },
+    "missing_accuracy": {
+      "base_accuracy": 0.7,
+      "qlora_accuracy": 0.866667,
+      "improvement_pp": 16.67
+    },
+    "exact_match": {
+      "base_accuracy": 0.666667,
+      "qlora_accuracy": 0.866667,
+      "improvement_pp": 20.0
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "experiment": "qlora_short_stability_v0",
+  "created_at_utc": "2026-11-11T12:24:18.840407+00:00",
+  "model": "Qwen/Qwen3-1.7B",
+  "train_samples": 8,
+  "val_samples": 8,
+  "optimizer_steps": 1,
+  "initial_val_loss": 0.5577790772676775,
+  "train_loss": 0.12587477396892843,
+  "final_val_loss": 0.4200881020113173,
+  "peak_memory_gb": 3.189,
+  "elapsed_seconds": 10.232,
+  "completed": true
+}

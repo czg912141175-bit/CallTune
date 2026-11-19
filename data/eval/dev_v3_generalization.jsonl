@@ -1,0 +1,24 @@
+{"id": "DEV_V3_W01", "category": "missing_argument", "question": "今晚步行通勤是否会遇到明显降水或大风？先查一下天气。", "expected": {"action": "clarify", "tool": "weather_lookup", "arguments": {}, "missing": ["city"]}}
+{"id": "DEV_V3_W02", "category": "missing_argument", "question": "请给我未来两天的气温走势，便于安排衣物。", "expected": {"action": "clarify", "tool": "weather_lookup", "arguments": {}, "missing": ["city"]}}
+{"id": "DEV_V3_W03", "category": "missing_argument", "question": "周末的露天拍摄能不能进行？我想先了解天气。", "expected": {"action": "clarify", "tool": "weather_lookup", "arguments": {}, "missing": ["city"]}}
+{"id": "DEV_V3_W04", "category": "missing_argument", "question": "明早出发前，帮我确认是否有强降雨。", "expected": {"action": "clarify", "tool": "weather_lookup", "arguments": {}, "missing": ["city"]}}
+{"id": "DEV_V3_W05", "category": "basic_call", "question": "查询青岛后天的天气，重点看风速。", "expected": {"action": "call", "tool": "weather_lookup", "arguments": {"city": "青岛"}, "missing": []}}
+{"id": "DEV_V3_W06", "category": "basic_call", "question": "我刚结束西安的出差，下一站是宁波；查宁波周五的天气。", "expected": {"action": "call", "tool": "weather_lookup", "arguments": {"city": "宁波"}, "missing": []}}
+{"id": "DEV_V3_W07", "category": "basic_call", "question": "行程终点定在桂林，请看一下当地明天的降雨情况。", "expected": {"action": "call", "tool": "weather_lookup", "arguments": {"city": "桂林"}, "missing": []}}
+{"id": "DEV_V3_W08", "category": "basic_call", "question": "不用查我现在所在的苏州，我要查询南昌今天的天气。", "expected": {"action": "call", "tool": "weather_lookup", "arguments": {"city": "南昌"}, "missing": []}}
+{"id": "DEV_V3_U01", "category": "missing_argument", "question": "台账里有一条长度记录为18.6，报表规定统一按km填报。", "expected": {"action": "clarify", "tool": "unit_converter", "arguments": {"value": 18.6, "to_unit": "km"}, "missing": ["from_unit"]}}
+{"id": "DEV_V3_U02", "category": "missing_argument", "question": "管线长度字段是430，交付规范要求用m作为单位。", "expected": {"action": "clarify", "tool": "unit_converter", "arguments": {"value": 430, "to_unit": "m"}, "missing": ["from_unit"]}}
+{"id": "DEV_V3_U03", "category": "missing_argument", "question": "数据库中的距离数值为2.25，导出时请统一标成km。", "expected": {"action": "clarify", "tool": "unit_converter", "arguments": {"value": 2.25, "to_unit": "km"}, "missing": ["from_unit"]}}
+{"id": "DEV_V3_U04", "category": "missing_argument", "question": "测点间距记为73.5，成果表的单位栏要求填写m。", "expected": {"action": "clarify", "tool": "unit_converter", "arguments": {"value": 73.5, "to_unit": "m"}, "missing": ["from_unit"]}}
+{"id": "DEV_V3_U05", "category": "missing_argument", "question": "仪器显示860 m，麻烦完成换算，目标单位由我稍后确定。", "expected": {"action": "clarify", "tool": "unit_converter", "arguments": {"value": 860, "from_unit": "m"}, "missing": ["to_unit"]}}
+{"id": "DEV_V3_U06", "category": "missing_argument", "question": "这条路线全长3.4 km，入库前要转换一下单位。", "expected": {"action": "clarify", "tool": "unit_converter", "arguments": {"value": 3.4, "from_unit": "km"}, "missing": ["to_unit"]}}
+{"id": "DEV_V3_U07", "category": "missing_argument", "question": "测距结果为125 m，请改用另一种长度单位表达。", "expected": {"action": "clarify", "tool": "unit_converter", "arguments": {"value": 125, "from_unit": "m"}, "missing": ["to_unit"]}}
+{"id": "DEV_V3_U08", "category": "missing_argument", "question": "原始记录标注6.8 km，需要折算后再提交。", "expected": {"action": "clarify", "tool": "unit_converter", "arguments": {"value": 6.8, "from_unit": "km"}, "missing": ["to_unit"]}}
+{"id": "DEV_V3_U09", "category": "basic_call", "question": "将1.8 km换算成m，写入工程清单。", "expected": {"action": "call", "tool": "unit_converter", "arguments": {"value": 1.8, "from_unit": "km", "to_unit": "m"}, "missing": []}}
+{"id": "DEV_V3_U10", "category": "basic_call", "question": "测绘成果的长度是2450 m，请用km归档。", "expected": {"action": "call", "tool": "unit_converter", "arguments": {"value": 2450, "from_unit": "m", "to_unit": "km"}, "missing": []}}
+{"id": "DEV_V3_U11", "category": "basic_call", "question": "0.36公里转换为米，保留数值精度。", "expected": {"action": "call", "tool": "unit_converter", "arguments": {"value": 0.36, "from_unit": "km", "to_unit": "m"}, "missing": []}}
+{"id": "DEV_V3_U12", "category": "basic_call", "question": "道路长75米，最终请按公里记录。", "expected": {"action": "call", "tool": "unit_converter", "arguments": {"value": 75, "from_unit": "m", "to_unit": "km"}, "missing": []}}
+{"id": "DEV_V3_N01", "category": "unsupported_tool", "question": "帮我订一张周五从南京到杭州的高铁票。", "expected": {"action": "no_tool", "tool": null, "arguments": {}, "missing": []}}
+{"id": "DEV_V3_N02", "category": "unsupported_tool", "question": "把这段中文内容翻译成日语。", "expected": {"action": "no_tool", "tool": null, "arguments": {}, "missing": []}}
+{"id": "DEV_V3_N03", "category": "unsupported_tool", "question": "提醒我明天上午九点参加组会。", "expected": {"action": "no_tool", "tool": null, "arguments": {}, "missing": []}}
+{"id": "DEV_V3_N04", "category": "unsupported_tool", "question": "推荐三本适合初学者的摄影书。", "expected": {"action": "no_tool", "tool": null, "arguments": {}, "missing": []}}

@@ -1,0 +1,86 @@
+{
+  "experiment": "calltune_qlora_pilot_v3",
+  "model": "Qwen/Qwen3-1.7B",
+  "created_at_utc": "2026-11-19T02:52:39.403878+00:00",
+  "seed": 42,
+  "config": {
+    "epochs": 2,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "max_length": 640,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "quantization": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "optimizer": "AdamW",
+    "max_grad_norm": 1.0
+  },
+  "dataset": {
+    "name": "sft_pilot_v1_2",
+    "train_samples": 196,
+    "val_samples": 40,
+    "train_sha256": "c7a63da5eff615520594911530cc86f62253a8c06b4f44b9c5260e8ed721fbad",
+    "val_sha256": "3e0a0f85448c4927246207f8ebf48f1b60d94cf6c19b7090b8d617c587fea893",
+    "system_prompt_sha256": "bb642cb4019b2b0004cda626829d86f70dd7889ddf61a5c2b308cc59147c763c",
+    "optimizer_steps_per_epoch": 25,
+    "final_accumulation_group_size": 4
+  },
+  "train_samples": 196,
+  "val_samples": 40,
+  "initial_val": {
+    "loss": 0.28421514289386474,
+    "supervised_tokens": 1054,
+    "category_loss": {
+      "distractor_call": 0.4583,
+      "missing_argument": 0.535388,
+      "basic_call": 0.084314,
+      "unsupported_tool": 0.028209
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "optimizer_steps": 25,
+      "train_loss": 0.090133,
+      "val_loss": 0.008308472292513783,
+      "category_val_loss": {
+        "distractor_call": 0.015566,
+        "missing_argument": 0.017002,
+        "basic_call": 0.000214,
+        "unsupported_tool": 0.002471
+      },
+      "saved_as_best": true
+    },
+    {
+      "epoch": 2,
+      "optimizer_steps": 25,
+      "train_loss": 0.005742,
+      "val_loss": 0.021658682548591757,
+      "category_val_loss": {
+        "distractor_call": 0.071192,
+        "missing_argument": 0.015522,
+        "basic_call": 0.000128,
+        "unsupported_tool": 0.000574
+      },
+      "saved_as_best": false
+    }
+  ],
+  "best_epoch": 1,
+  "best_val_loss": 0.008308472292513783,
+  "best_adapter_path": "checkpoints/calltune_qlora_pilot_v3/best_adapter",
+  "total_optimizer_steps": 50,
+  "elapsed_seconds": 153.857,
+  "peak_memory_gb": 3.27
+}

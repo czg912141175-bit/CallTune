@@ -1,0 +1,15 @@
+﻿--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Core Deep Learning
+torch==2.11.0+cu128
+
+# LLM and Fine-tuning
+transformers==5.22.2
+peft==0.21.2
+accelerate==1.15.0
+bitsandbytes==0.50.2
+
+# Dataset and Model Utilities
+datasets==5.2.0
+safetensors==0.8.0
+huggingface-hub==2.4.0

@@ -1,0 +1,308 @@
+{
+  "version": "sft_pilot_v1_1",
+  "base_dataset": "sft_pilot_v0",
+  "base_train_count": 160,
+  "added_train_count": 16,
+  "final_train_count": 176,
+  "validation_count": 40,
+  "challenge_count": 12,
+  "validation_unchanged": true,
+  "dev_v1_unchanged": true,
+  "base_train_sha256": "9442c823eb6ea3fb60bbf1c785b7c796a21ac12a97e153b6a1615d251895936f",
+  "base_val_sha256": "3e0a0f85448c4927246207f8ebf48f1b60d94cf6c19b7090b8d617c587fea893",
+  "dev_v1_sha256": "0ecc63850bb4d2dc438a683ea701d854a6c863a044be9e0f55b5faeb058e949c",
+  "added_samples": [
+    {
+      "id": "TRAIN_V11_W01",
+      "category": "missing_argument",
+      "question": "我想安排一次户外活动，先帮我了解气象条件。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_W02",
+      "category": "missing_argument",
+      "question": "接下来几天是否适合晾晒？",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_W03",
+      "category": "missing_argument",
+      "question": "晚间出行前，帮我确认风雨情况。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_W04",
+      "category": "missing_argument",
+      "question": "想了解周边气温变化趋势。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_W05",
+      "category": "missing_argument",
+      "question": "能否查看未来一段时间的降水概率？",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_W06",
+      "category": "missing_argument",
+      "question": "请告诉我这两天冷不冷。",
+      "expected": {
+        "action": "clarify",
+        "tool": "weather_lookup",
+        "arguments": {},
+        "missing": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_W07",
+      "category": "basic_call",
+      "question": "帮我查一下合肥今天的天气。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "合肥"
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": "TRAIN_V11_W08",
+      "category": "basic_call",
+      "question": "看看珠海明天会不会下雨。",
+      "expected": {
+        "action": "call",
+        "tool": "weather_lookup",
+        "arguments": {
+          "city": "珠海"
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": "TRAIN_V11_U01",
+      "category": "missing_argument",
+      "question": "测量表中记录的长度数值为875，最终需要以米为单位保存。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 875,
+          "to_unit": "m"
+        },
+        "missing": [
+          "from_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_U02",
+      "category": "missing_argument",
+      "question": "有一段73的长度数据，麻烦换算成米。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 73,
+          "to_unit": "m"
+        },
+        "missing": [
+          "from_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_U03",
+      "category": "missing_argument",
+      "question": "这个长度是48，换算成公里。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 48,
+          "to_unit": "km"
+        },
+        "missing": [
+          "from_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_U04",
+      "category": "missing_argument",
+      "question": "把12千米转换一下。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 12,
+          "from_unit": "km"
+        },
+        "missing": [
+          "to_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_U05",
+      "category": "missing_argument",
+      "question": "420米折算一下，最终单位还没定。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 420,
+          "from_unit": "m"
+        },
+        "missing": [
+          "to_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_U06",
+      "category": "missing_argument",
+      "question": "我测得长度为6.5公里，想做单位转换。",
+      "expected": {
+        "action": "clarify",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 6.5,
+          "from_unit": "km"
+        },
+        "missing": [
+          "to_unit"
+        ]
+      }
+    },
+    {
+      "id": "TRAIN_V11_U07",
+      "category": "basic_call",
+      "question": "把7.2公里转换成米。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 7.2,
+          "from_unit": "km",
+          "to_unit": "m"
+        },
+        "missing": []
+      }
+    },
+    {
+      "id": "TRAIN_V11_U08",
+      "category": "basic_call",
+      "question": "将950米折算为公里。",
+      "expected": {
+        "action": "call",
+        "tool": "unit_converter",
+        "arguments": {
+          "value": 950,
+          "from_unit": "m",
+          "to_unit": "km"
+        },
+        "missing": []
+      }
+    }
+  ],
+  "challenge_samples": [
+    {
+      "id": "DEV_V2_W01",
+      "category": "missing_argument",
+      "question": "出门前想确认一下会不会有雨。"
+    },
+    {
+      "id": "DEV_V2_W02",
+      "category": "missing_argument",
+      "question": "能查查目的地接下来几天的气候吗？"
+    },
+    {
+      "id": "DEV_V2_W03",
+      "category": "missing_argument",
+      "question": "我需要了解附近的温度情况。"
+    },
+    {
+      "id": "DEV_V2_W04",
+      "category": "missing_argument",
+      "question": "请帮我查一下我目前所在地的天气情况。"
+    },
+    {
+      "id": "DEV_V2_W05",
+      "category": "basic_call",
+      "question": "查一下兰州今天的天气。"
+    },
+    {
+      "id": "DEV_V2_W06",
+      "category": "basic_call",
+      "question": "帮我看看无锡明天的降雨情况。"
+    },
+    {
+      "id": "DEV_V2_U01",
+      "category": "missing_argument",
+      "question": "这段测量数据记作62，最终希望以米为单位。"
+    },
+    {
+      "id": "DEV_V2_U02",
+      "category": "missing_argument",
+      "question": "把编号对应的长度17统一换算成公里。"
+    },
+    {
+      "id": "DEV_V2_U03",
+      "category": "missing_argument",
+      "question": "8公里的路程，给我改成另一种单位表示。"
+    },
+    {
+      "id": "DEV_V2_U04",
+      "category": "missing_argument",
+      "question": "现场记录为340米，帮我换算后再告诉我。"
+    },
+    {
+      "id": "DEV_V2_U05",
+      "category": "basic_call",
+      "question": "2.4 km 用米表示是多少？"
+    },
+    {
+      "id": "DEV_V2_U06",
+      "category": "basic_call",
+      "question": "把630米折成公里给我。"
+    }
+  ]
+}

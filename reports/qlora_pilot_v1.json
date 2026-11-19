@@ -1,0 +1,76 @@
+{
+  "experiment": "calltune_qlora_pilot_v1",
+  "model": "Qwen/Qwen3-1.7B",
+  "created_at_utc": "2026-11-12T07:07:40.636751+00:00",
+  "seed": 42,
+  "config": {
+    "epochs": 2,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "max_length": 640,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "quantization": "NF4",
+    "double_quant": true,
+    "compute_dtype": "float16",
+    "optimizer": "AdamW",
+    "max_grad_norm": 1.0
+  },
+  "train_samples": 160,
+  "val_samples": 40,
+  "initial_val": {
+    "loss": 0.28421514289386474,
+    "supervised_tokens": 1054,
+    "category_loss": {
+      "distractor_call": 0.4583,
+      "missing_argument": 0.535388,
+      "basic_call": 0.084314,
+      "unsupported_tool": 0.028209
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "optimizer_steps": 20,
+      "train_loss": 0.059642,
+      "val_loss": 0.027481072196073833,
+      "category_val_loss": {
+        "distractor_call": 0.000195,
+        "missing_argument": 0.111815,
+        "basic_call": 6.4e-05,
+        "unsupported_tool": 0.000502
+      },
+      "saved_as_best": true
+    },
+    {
+      "epoch": 2,
+      "optimizer_steps": 20,
+      "train_loss": 0.007663,
+      "val_loss": 0.00913343865314489,
+      "category_val_loss": {
+        "distractor_call": 0.008765,
+        "missing_argument": 0.028124,
+        "basic_call": 5.4e-05,
+        "unsupported_tool": 0.000562
+      },
+      "saved_as_best": true
+    }
+  ],
+  "best_epoch": 2,
+  "best_val_loss": 0.00913343865314489,
+  "best_adapter_path": "checkpoints/calltune_qlora_pilot_v1/best_adapter",
+  "total_optimizer_steps": 40,
+  "elapsed_seconds": 282.95,
+  "peak_memory_gb": 3.27
+}
