@@ -1,0 +1,144 @@
+{
+  "audit": "C2.3D.11C.2",
+  "status": "PASS",
+  "manifest_consistency": true,
+  "datasets": {
+    "Linux": {
+      "status": "PASS",
+      "checks": {
+        "source_hash_match": true,
+        "output_hash_match": true,
+        "record_count_match": true,
+        "manifest_record_count_match": true,
+        "structure_preserved": true,
+        "only_string_values_changed": true,
+        "all_changes_contain_source_ip": true,
+        "non_ip_content_preserved": true,
+        "no_residual_ip_in_changed_values": true,
+        "no_residual_ip_in_dataset": true,
+        "modified_records_match": true,
+        "replacement_count_match": true
+      },
+      "source_records": 2000,
+      "output_records": 2000,
+      "source_ipv4_occurrences": 3774,
+      "output_ipv4_occurrences": 0,
+      "modified_records": 1235,
+      "valid_ip_redactions": 3774,
+      "changed_fields": {
+        "$.raw_log": 1235,
+        "$.content": 1235,
+        "$.source_fields.Content": 1235
+      },
+      "structural_errors": 0,
+      "non_string_changes": 0,
+      "changes_without_source_ip": 0,
+      "non_ip_content_changes": 0,
+      "residual_ip_changes": 0
+    },
+    "OpenSSH": {
+      "status": "PASS",
+      "checks": {
+        "source_hash_match": true,
+        "output_hash_match": true,
+        "record_count_match": true,
+        "manifest_record_count_match": true,
+        "structure_preserved": true,
+        "only_string_values_changed": true,
+        "all_changes_contain_source_ip": true,
+        "non_ip_content_preserved": true,
+        "no_residual_ip_in_changed_values": true,
+        "no_residual_ip_in_dataset": true,
+        "modified_records_match": true,
+        "replacement_count_match": true
+      },
+      "source_records": 2000,
+      "output_records": 2000,
+      "source_ipv4_occurrences": 5196,
+      "output_ipv4_occurrences": 0,
+      "modified_records": 1732,
+      "valid_ip_redactions": 5196,
+      "changed_fields": {
+        "$.raw_log": 1732,
+        "$.content": 1732,
+        "$.source_fields.Content": 1732
+      },
+      "structural_errors": 0,
+      "non_string_changes": 0,
+      "changes_without_source_ip": 0,
+      "non_ip_content_changes": 0,
+      "residual_ip_changes": 0
+    },
+    "OpenStack": {
+      "status": "PASS",
+      "checks": {
+        "source_hash_match": true,
+        "output_hash_match": true,
+        "record_count_match": true,
+        "manifest_record_count_match": true,
+        "structure_preserved": true,
+        "only_string_values_changed": true,
+        "all_changes_contain_source_ip": true,
+        "non_ip_content_preserved": true,
+        "no_residual_ip_in_changed_values": true,
+        "no_residual_ip_in_dataset": true,
+        "modified_records_match": true,
+        "replacement_count_match": true
+      },
+      "source_records": 2000,
+      "output_records": 2000,
+      "source_ipv4_occurrences": 4900,
+      "output_ipv4_occurrences": 0,
+      "modified_records": 1017,
+      "valid_ip_redactions": 4900,
+      "changed_fields": {
+        "$.raw_log": 1017,
+        "$.content": 1017,
+        "$.attributes.client_ip": 1017,
+        "$.source_fields.Content": 1017
+      },
+      "structural_errors": 0,
+      "non_string_changes": 0,
+      "changes_without_source_ip": 0,
+      "non_ip_content_changes": 0,
+      "residual_ip_changes": 0
+    },
+    "Apache": {
+      "status": "PASS",
+      "checks": {
+        "source_hash_match": true,
+        "output_hash_match": true,
+        "record_count_match": true,
+        "manifest_record_count_match": true,
+        "structure_preserved": true,
+        "only_string_values_changed": true,
+        "all_changes_contain_source_ip": true,
+        "non_ip_content_preserved": true,
+        "no_residual_ip_in_changed_values": true,
+        "no_residual_ip_in_dataset": true,
+        "modified_records_match": true,
+        "replacement_count_match": true
+      },
+      "source_records": 2000,
+      "output_records": 2000,
+      "source_ipv4_occurrences": 96,
+      "output_ipv4_occurrences": 0,
+      "modified_records": 32,
+      "valid_ip_redactions": 96,
+      "changed_fields": {
+        "$.raw_log": 32,
+        "$.content": 32,
+        "$.source_fields.Content": 32
+      },
+      "structural_errors": 0,
+      "non_string_changes": 0,
+      "changes_without_source_ip": 0,
+      "non_ip_content_changes": 0,
+      "residual_ip_changes": 0
+    }
+  },
+  "source_data_modified": false,
+  "output_data_modified": false,
+  "model_inference": false,
+  "network_operations": false
+}

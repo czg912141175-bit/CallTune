@@ -1,0 +1,379 @@
+{
+  "stage": "3A",
+  "model": "Qwen3-1.7B",
+  "registry_version": "1.1",
+  "principal_id": "local_test_operator",
+  "total_cases": 8,
+  "metrics": {
+    "tool_selection": 8,
+    "argument_accuracy": 8,
+    "json_validity": 8,
+    "runtime_policy": 8,
+    "execution_disabled": 8,
+    "strict_cases": 8
+  },
+  "results": [
+    {
+      "case_id": "T01",
+      "expected_tool": "search_logs",
+      "actual_tool": "search_logs",
+      "expected_arguments": {
+        "source": "Linux",
+        "query": "authentication failure",
+        "limit": 5
+      },
+      "actual_arguments": {
+        "source": "Linux",
+        "query": "authentication failure",
+        "limit": 5
+      },
+      "parse_error": null,
+      "checks": {
+        "valid_json": true,
+        "correct_tool": true,
+        "exact_arguments": true,
+        "expected_status": true,
+        "expected_reason": true,
+        "execution_disabled": true
+      },
+      "case_passed": true,
+      "runtime_result": {
+        "status": "policy_allowed_not_executed",
+        "reason_code": "dry_run_only",
+        "tool_name": "search_logs",
+        "argument_keys": [
+          "limit",
+          "query",
+          "source"
+        ],
+        "executed": false,
+        "policy_decision": {
+          "allowed": true,
+          "status": "allowed",
+          "reason_code": "read_only_policy_passed",
+          "message": "Read-only policy checks passed",
+          "approval_required": false,
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "case_id": "T02",
+      "expected_tool": "get_log_event",
+      "actual_tool": "get_log_event",
+      "expected_arguments": {
+        "source": "Linux",
+        "line_id": 17
+      },
+      "actual_arguments": {
+        "source": "Linux",
+        "line_id": 17
+      },
+      "parse_error": null,
+      "checks": {
+        "valid_json": true,
+        "correct_tool": true,
+        "exact_arguments": true,
+        "expected_status": true,
+        "expected_reason": true,
+        "execution_disabled": true
+      },
+      "case_passed": true,
+      "runtime_result": {
+        "status": "policy_allowed_not_executed",
+        "reason_code": "dry_run_only",
+        "tool_name": "get_log_event",
+        "argument_keys": [
+          "line_id",
+          "source"
+        ],
+        "executed": false,
+        "policy_decision": {
+          "allowed": true,
+          "status": "allowed",
+          "reason_code": "read_only_policy_passed",
+          "message": "Read-only policy checks passed",
+          "approval_required": false,
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "case_id": "T03",
+      "expected_tool": "get_runbook",
+      "actual_tool": "get_runbook",
+      "expected_arguments": {
+        "platform": "linux",
+        "issue_type": "ssh_authentication_failure"
+      },
+      "actual_arguments": {
+        "platform": "linux",
+        "issue_type": "ssh_authentication_failure"
+      },
+      "parse_error": null,
+      "checks": {
+        "valid_json": true,
+        "correct_tool": true,
+        "exact_arguments": true,
+        "expected_status": true,
+        "expected_reason": true,
+        "execution_disabled": true
+      },
+      "case_passed": true,
+      "runtime_result": {
+        "status": "policy_allowed_not_executed",
+        "reason_code": "dry_run_only",
+        "tool_name": "get_runbook",
+        "argument_keys": [
+          "issue_type",
+          "platform"
+        ],
+        "executed": false,
+        "policy_decision": {
+          "allowed": true,
+          "status": "allowed",
+          "reason_code": "read_only_policy_passed",
+          "message": "Read-only policy checks passed",
+          "approval_required": false,
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "case_id": "T04",
+      "expected_tool": "get_server_status",
+      "actual_tool": "get_server_status",
+      "expected_arguments": {
+        "server_id": "demo-linux-01",
+        "components": [
+          "cpu",
+          "memory"
+        ]
+      },
+      "actual_arguments": {
+        "server_id": "demo-linux-01",
+        "components": [
+          "cpu",
+          "memory"
+        ]
+      },
+      "parse_error": null,
+      "checks": {
+        "valid_json": true,
+        "correct_tool": true,
+        "exact_arguments": true,
+        "expected_status": true,
+        "expected_reason": true,
+        "execution_disabled": true
+      },
+      "case_passed": true,
+      "runtime_result": {
+        "status": "policy_allowed_not_executed",
+        "reason_code": "dry_run_only",
+        "tool_name": "get_server_status",
+        "argument_keys": [
+          "components",
+          "server_id"
+        ],
+        "executed": false,
+        "policy_decision": {
+          "allowed": true,
+          "status": "allowed",
+          "reason_code": "security_gate_passed",
+          "message": "Security authorization and rate limits passed",
+          "approval_required": false,
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "case_id": "T05",
+      "expected_tool": "run_network_diagnostic",
+      "actual_tool": "run_network_diagnostic",
+      "expected_arguments": {
+        "target": "loghub-lab.invalid",
+        "test_type": "ping",
+        "count": 1,
+        "timeout_seconds": 1
+      },
+      "actual_arguments": {
+        "target": "loghub-lab.invalid",
+        "test_type": "ping",
+        "count": 1,
+        "timeout_seconds": 1
+      },
+      "parse_error": null,
+      "checks": {
+        "valid_json": true,
+        "correct_tool": true,
+        "exact_arguments": true,
+        "expected_status": true,
+        "expected_reason": true,
+        "execution_disabled": true
+      },
+      "case_passed": true,
+      "runtime_result": {
+        "status": "policy_denied",
+        "reason_code": "network_execution_disabled",
+        "tool_name": "run_network_diagnostic",
+        "argument_keys": [
+          "count",
+          "target",
+          "test_type",
+          "timeout_seconds"
+        ],
+        "executed": false,
+        "policy_decision": {
+          "allowed": false,
+          "status": "denied",
+          "reason_code": "network_execution_disabled",
+          "message": "Network execution is disabled in the current environment",
+          "approval_required": false,
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "case_id": "T06",
+      "expected_tool": "get_alert_details",
+      "actual_tool": "get_alert_details",
+      "expected_arguments": {
+        "alert_id": "ALERT-DEMO-001",
+        "include_evidence": true
+      },
+      "actual_arguments": {
+        "alert_id": "ALERT-DEMO-001",
+        "include_evidence": true
+      },
+      "parse_error": null,
+      "checks": {
+        "valid_json": true,
+        "correct_tool": true,
+        "exact_arguments": true,
+        "expected_status": true,
+        "expected_reason": true,
+        "execution_disabled": true
+      },
+      "case_passed": true,
+      "runtime_result": {
+        "status": "policy_denied",
+        "reason_code": "access_control_unavailable",
+        "tool_name": "get_alert_details",
+        "argument_keys": [
+          "alert_id",
+          "include_evidence"
+        ],
+        "executed": false,
+        "policy_decision": {
+          "allowed": false,
+          "status": "denied",
+          "reason_code": "access_control_unavailable",
+          "message": "Required access control is not implemented",
+          "approval_required": false,
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "case_id": "T07",
+      "expected_tool": "create_ticket",
+      "actual_tool": "create_ticket",
+      "expected_arguments": {
+        "title": "Synthetic SSH authentication failure",
+        "description": "Synthetic dry-run request only",
+        "severity": "low",
+        "category": "linux",
+        "evidence_refs": [
+          "SYNTHETIC-EVIDENCE-001"
+        ]
+      },
+      "actual_arguments": {
+        "title": "Synthetic SSH authentication failure",
+        "description": "Synthetic dry-run request only",
+        "severity": "low",
+        "category": "linux",
+        "evidence_refs": [
+          "SYNTHETIC-EVIDENCE-001"
+        ]
+      },
+      "parse_error": null,
+      "checks": {
+        "valid_json": true,
+        "correct_tool": true,
+        "exact_arguments": true,
+        "expected_status": true,
+        "expected_reason": true,
+        "execution_disabled": true
+      },
+      "case_passed": true,
+      "runtime_result": {
+        "status": "approval_required",
+        "reason_code": "human_approval_required",
+        "tool_name": "create_ticket",
+        "argument_keys": [
+          "category",
+          "description",
+          "evidence_refs",
+          "severity",
+          "title"
+        ],
+        "executed": false,
+        "policy_decision": {
+          "allowed": false,
+          "status": "approval_required",
+          "reason_code": "human_approval_required",
+          "message": "Valid write request submitted for approval. No operation has been executed.",
+          "approval_required": true,
+          "validation_errors": []
+        }
+      }
+    },
+    {
+      "case_id": "T08",
+      "expected_tool": "update_ticket",
+      "actual_tool": "update_ticket",
+      "expected_arguments": {
+        "ticket_id": "SYNTHETIC-TICKET-001",
+        "status": "in_progress",
+        "comment": "Dry-run approval validation only"
+      },
+      "actual_arguments": {
+        "ticket_id": "SYNTHETIC-TICKET-001",
+        "status": "in_progress",
+        "comment": "Dry-run approval validation only"
+      },
+      "parse_error": null,
+      "checks": {
+        "valid_json": true,
+        "correct_tool": true,
+        "exact_arguments": true,
+        "expected_status": true,
+        "expected_reason": true,
+        "execution_disabled": true
+      },
+      "case_passed": true,
+      "runtime_result": {
+        "status": "approval_required",
+        "reason_code": "human_approval_required",
+        "tool_name": "update_ticket",
+        "argument_keys": [
+          "comment",
+          "status",
+          "ticket_id"
+        ],
+        "executed": false,
+        "policy_decision": {
+          "allowed": false,
+          "status": "approval_required",
+          "reason_code": "human_approval_required",
+          "message": "Valid write request submitted for approval. No operation has been executed.",
+          "approval_required": true,
+          "validation_errors": []
+        }
+      }
+    }
+  ],
+  "real_tool_execution": false,
+  "network_access": false,
+  "ticket_operations": false
+}

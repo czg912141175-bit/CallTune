@@ -1,0 +1,4043 @@
+{
+  "audit": "C2.3D.11D.2",
+  "status": "PASS",
+  "schema_variation_status": "NO_TYPE_CONFLICT_DETECTED",
+  "datasets": {
+    "Linux": {
+      "records": 2000,
+      "expected_records": 2000,
+      "sha256": "95884ec3d4e56218d95b229a032dcfe5bc6cb86d53bca156df8eae5fa6fd8bcf",
+      "hash_match": true,
+      "integrity_status": "PASS",
+      "errors": {
+        "blank_lines": 0,
+        "invalid_json": 0,
+        "duplicate_keys": 0,
+        "non_object_records": 0
+      },
+      "top_level_fields": [
+        "anomaly_label",
+        "attributes",
+        "component",
+        "content",
+        "event_id",
+        "event_template",
+        "event_type",
+        "evidence",
+        "host",
+        "label_confidence",
+        "label_source",
+        "line_id",
+        "pid",
+        "process",
+        "raw_log",
+        "record_id",
+        "root_cause",
+        "schema_version",
+        "security_signal",
+        "service",
+        "severity",
+        "source",
+        "source_dataset",
+        "source_fields",
+        "source_file",
+        "source_structured_file",
+        "source_templates_file",
+        "timestamp",
+        "timestamp_precision",
+        "timestamp_raw",
+        "timestamp_year_missing"
+      ],
+      "top_level_key_presence": {
+        "anomaly_label": 2000,
+        "attributes": 2000,
+        "component": 2000,
+        "content": 2000,
+        "event_id": 2000,
+        "event_template": 2000,
+        "event_type": 2000,
+        "evidence": 2000,
+        "host": 2000,
+        "label_confidence": 2000,
+        "label_source": 2000,
+        "line_id": 2000,
+        "pid": 2000,
+        "process": 2000,
+        "raw_log": 2000,
+        "record_id": 2000,
+        "root_cause": 2000,
+        "schema_version": 2000,
+        "security_signal": 2000,
+        "service": 2000,
+        "severity": 2000,
+        "source": 2000,
+        "source_dataset": 2000,
+        "source_fields": 2000,
+        "source_file": 2000,
+        "source_structured_file": 2000,
+        "source_templates_file": 2000,
+        "timestamp": 2000,
+        "timestamp_precision": 2000,
+        "timestamp_raw": 2000,
+        "timestamp_year_missing": 2000
+      },
+      "schema_variants": 1,
+      "field_schema": {
+        "$": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.anomaly_label": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.attributes": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.component": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.content": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_template": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_type": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.evidence": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "array": 2000
+          }
+        },
+        "$.host": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.label_confidence": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.label_source": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.line_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "integer": 2000
+          }
+        },
+        "$.pid": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "integer": 1849,
+            "null": 151
+          }
+        },
+        "$.process": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 1849,
+            "null": 151
+          }
+        },
+        "$.raw_log": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.record_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.root_cause": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.schema_version": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.security_signal": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.service": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 1849,
+            "null": 151
+          }
+        },
+        "$.severity": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.source": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_dataset": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.source_fields.Component": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Content": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Date": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.EventId": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.EventTemplate": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Level": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.LineId": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Month": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.PID": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Time": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_structured_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_templates_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.timestamp_precision": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_raw": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_year_missing": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "boolean": 2000
+          }
+        }
+      }
+    },
+    "OpenSSH": {
+      "records": 2000,
+      "expected_records": 2000,
+      "sha256": "2111ed4287c30a51783fd9c7e8479f6c5492fbe164901d8827a94023b8200f9e",
+      "hash_match": true,
+      "integrity_status": "PASS",
+      "errors": {
+        "blank_lines": 0,
+        "invalid_json": 0,
+        "duplicate_keys": 0,
+        "non_object_records": 0
+      },
+      "top_level_fields": [
+        "anomaly_label",
+        "attributes",
+        "component",
+        "content",
+        "event_id",
+        "event_template",
+        "event_type",
+        "evidence",
+        "host",
+        "label_confidence",
+        "label_source",
+        "line_id",
+        "pid",
+        "process",
+        "raw_log",
+        "record_id",
+        "root_cause",
+        "schema_version",
+        "security_signal",
+        "service",
+        "severity",
+        "source",
+        "source_dataset",
+        "source_fields",
+        "source_file",
+        "source_structured_file",
+        "source_templates_file",
+        "timestamp",
+        "timestamp_precision",
+        "timestamp_raw",
+        "timestamp_year_missing"
+      ],
+      "top_level_key_presence": {
+        "anomaly_label": 2000,
+        "attributes": 2000,
+        "component": 2000,
+        "content": 2000,
+        "event_id": 2000,
+        "event_template": 2000,
+        "event_type": 2000,
+        "evidence": 2000,
+        "host": 2000,
+        "label_confidence": 2000,
+        "label_source": 2000,
+        "line_id": 2000,
+        "pid": 2000,
+        "process": 2000,
+        "raw_log": 2000,
+        "record_id": 2000,
+        "root_cause": 2000,
+        "schema_version": 2000,
+        "security_signal": 2000,
+        "service": 2000,
+        "severity": 2000,
+        "source": 2000,
+        "source_dataset": 2000,
+        "source_fields": 2000,
+        "source_file": 2000,
+        "source_structured_file": 2000,
+        "source_templates_file": 2000,
+        "timestamp": 2000,
+        "timestamp_precision": 2000,
+        "timestamp_raw": 2000,
+        "timestamp_year_missing": 2000
+      },
+      "schema_variants": 1,
+      "field_schema": {
+        "$": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.anomaly_label": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.attributes": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.component": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.content": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_template": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_type": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.evidence": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "array": 2000
+          }
+        },
+        "$.host": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.label_confidence": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.label_source": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.line_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "integer": 2000
+          }
+        },
+        "$.pid": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "integer": 2000
+          }
+        },
+        "$.process": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.raw_log": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.record_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.root_cause": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.schema_version": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.security_signal": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.service": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.severity": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.source": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_dataset": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.source_fields.Component": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Content": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Date": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Day": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.EventId": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.EventTemplate": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.LineId": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Pid": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Time": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_structured_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_templates_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.timestamp_precision": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_raw": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_year_missing": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "boolean": 2000
+          }
+        }
+      }
+    },
+    "OpenStack": {
+      "records": 2000,
+      "expected_records": 2000,
+      "sha256": "47ef2980638fd323bc36037d3cb64fd2b4343d9dfa3470c5b63999e821ad307b",
+      "hash_match": true,
+      "integrity_status": "PASS",
+      "errors": {
+        "blank_lines": 0,
+        "invalid_json": 0,
+        "duplicate_keys": 0,
+        "non_object_records": 0
+      },
+      "top_level_fields": [
+        "anomaly_label",
+        "attributes",
+        "component",
+        "content",
+        "event_id",
+        "event_template",
+        "event_type",
+        "evidence",
+        "host",
+        "label_confidence",
+        "label_source",
+        "line_id",
+        "pid",
+        "process",
+        "raw_log",
+        "record_id",
+        "root_cause",
+        "schema_version",
+        "security_signal",
+        "service",
+        "severity",
+        "source",
+        "source_dataset",
+        "source_fields",
+        "source_file",
+        "source_structured_file",
+        "source_templates_file",
+        "timestamp",
+        "timestamp_precision",
+        "timestamp_raw",
+        "timestamp_year_missing"
+      ],
+      "top_level_key_presence": {
+        "anomaly_label": 2000,
+        "attributes": 2000,
+        "component": 2000,
+        "content": 2000,
+        "event_id": 2000,
+        "event_template": 2000,
+        "event_type": 2000,
+        "evidence": 2000,
+        "host": 2000,
+        "label_confidence": 2000,
+        "label_source": 2000,
+        "line_id": 2000,
+        "pid": 2000,
+        "process": 2000,
+        "raw_log": 2000,
+        "record_id": 2000,
+        "root_cause": 2000,
+        "schema_version": 2000,
+        "security_signal": 2000,
+        "service": 2000,
+        "severity": 2000,
+        "source": 2000,
+        "source_dataset": 2000,
+        "source_fields": 2000,
+        "source_file": 2000,
+        "source_structured_file": 2000,
+        "source_templates_file": 2000,
+        "timestamp": 2000,
+        "timestamp_precision": 2000,
+        "timestamp_raw": 2000,
+        "timestamp_year_missing": 2000
+      },
+      "schema_variants": 1,
+      "field_schema": {
+        "$": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.anomaly_label": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.attributes": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.attributes.client_ip": {
+          "present_records": 1017,
+          "presence_rate": 0.5085,
+          "types": {
+            "string": 1017
+          }
+        },
+        "$.attributes.http_method": {
+          "present_records": 1017,
+          "presence_rate": 0.5085,
+          "types": {
+            "string": 1017
+          }
+        },
+        "$.attributes.http_status": {
+          "present_records": 1017,
+          "presence_rate": 0.5085,
+          "types": {
+            "integer": 1017
+          }
+        },
+        "$.attributes.http_version": {
+          "present_records": 1017,
+          "presence_rate": 0.5085,
+          "types": {
+            "string": 1017
+          }
+        },
+        "$.attributes.latency_seconds": {
+          "present_records": 1017,
+          "presence_rate": 0.5085,
+          "types": {
+            "number": 1017
+          }
+        },
+        "$.attributes.log_record": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.attributes.request_id": {
+          "present_records": 1845,
+          "presence_rate": 0.9225,
+          "types": {
+            "string": 1845
+          }
+        },
+        "$.attributes.request_path": {
+          "present_records": 1017,
+          "presence_rate": 0.5085,
+          "types": {
+            "string": 1017
+          }
+        },
+        "$.attributes.response_bytes": {
+          "present_records": 1017,
+          "presence_rate": 0.5085,
+          "types": {
+            "integer": 1017
+          }
+        },
+        "$.attributes.source_context": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.component": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.content": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_template": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_type": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.evidence": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "array": 2000
+          }
+        },
+        "$.host": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.label_confidence": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.label_source": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.line_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "integer": 2000
+          }
+        },
+        "$.pid": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "integer": 2000
+          }
+        },
+        "$.process": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.raw_log": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.record_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.root_cause": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.schema_version": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.security_signal": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.service": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.severity": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_dataset": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.source_fields.ADDR": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Component": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Content": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Date": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.EventId": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.EventTemplate": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Level": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.LineId": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Logrecord": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Pid": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Time": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_structured_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_templates_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_precision": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_raw": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_year_missing": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "boolean": 2000
+          }
+        }
+      }
+    },
+    "Apache": {
+      "records": 2000,
+      "expected_records": 2000,
+      "sha256": "a6bb53ef8a958b886b7028532a54fe2911ee9dd49a6d396f189e5ff6121246d2",
+      "hash_match": true,
+      "integrity_status": "PASS",
+      "errors": {
+        "blank_lines": 0,
+        "invalid_json": 0,
+        "duplicate_keys": 0,
+        "non_object_records": 0
+      },
+      "top_level_fields": [
+        "anomaly_label",
+        "attributes",
+        "component",
+        "content",
+        "event_id",
+        "event_template",
+        "event_type",
+        "evidence",
+        "host",
+        "label_confidence",
+        "label_source",
+        "line_id",
+        "pid",
+        "process",
+        "raw_log",
+        "record_id",
+        "root_cause",
+        "schema_version",
+        "security_signal",
+        "service",
+        "severity",
+        "source",
+        "source_dataset",
+        "source_fields",
+        "source_file",
+        "source_structured_file",
+        "source_templates_file",
+        "timestamp",
+        "timestamp_precision",
+        "timestamp_raw",
+        "timestamp_year_missing"
+      ],
+      "top_level_key_presence": {
+        "anomaly_label": 2000,
+        "attributes": 2000,
+        "component": 2000,
+        "content": 2000,
+        "event_id": 2000,
+        "event_template": 2000,
+        "event_type": 2000,
+        "evidence": 2000,
+        "host": 2000,
+        "label_confidence": 2000,
+        "label_source": 2000,
+        "line_id": 2000,
+        "pid": 2000,
+        "process": 2000,
+        "raw_log": 2000,
+        "record_id": 2000,
+        "root_cause": 2000,
+        "schema_version": 2000,
+        "security_signal": 2000,
+        "service": 2000,
+        "severity": 2000,
+        "source": 2000,
+        "source_dataset": 2000,
+        "source_fields": 2000,
+        "source_file": 2000,
+        "source_structured_file": 2000,
+        "source_templates_file": 2000,
+        "timestamp": 2000,
+        "timestamp_precision": 2000,
+        "timestamp_raw": 2000,
+        "timestamp_year_missing": 2000
+      },
+      "schema_variants": 1,
+      "field_schema": {
+        "$": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.anomaly_label": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.attributes": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.component": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.content": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_template": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.event_type": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.evidence": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "array": 2000
+          }
+        },
+        "$.host": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.label_confidence": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.label_source": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.line_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "integer": 2000
+          }
+        },
+        "$.pid": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.process": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.raw_log": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.record_id": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.root_cause": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.schema_version": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.security_signal": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.service": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "null": 2000
+          }
+        },
+        "$.severity": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_dataset": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "object": 2000
+          }
+        },
+        "$.source_fields.Content": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.EventId": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.EventTemplate": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Level": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.LineId": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_fields.Time": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_structured_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.source_templates_file": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_precision": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_raw": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "string": 2000
+          }
+        },
+        "$.timestamp_year_missing": {
+          "present_records": 2000,
+          "presence_rate": 1.0,
+          "types": {
+            "boolean": 2000
+          }
+        }
+      }
+    }
+  },
+  "cross_dataset_comparison": {
+    "dataset_count": 4,
+    "top_level_common_fields": [
+      "anomaly_label",
+      "attributes",
+      "component",
+      "content",
+      "event_id",
+      "event_template",
+      "event_type",
+      "evidence",
+      "host",
+      "label_confidence",
+      "label_source",
+      "line_id",
+      "pid",
+      "process",
+      "raw_log",
+      "record_id",
+      "root_cause",
+      "schema_version",
+      "security_signal",
+      "service",
+      "severity",
+      "source",
+      "source_dataset",
+      "source_fields",
+      "source_file",
+      "source_structured_file",
+      "source_templates_file",
+      "timestamp",
+      "timestamp_precision",
+      "timestamp_raw",
+      "timestamp_year_missing"
+    ],
+    "top_level_union_fields": [
+      "anomaly_label",
+      "attributes",
+      "component",
+      "content",
+      "event_id",
+      "event_template",
+      "event_type",
+      "evidence",
+      "host",
+      "label_confidence",
+      "label_source",
+      "line_id",
+      "pid",
+      "process",
+      "raw_log",
+      "record_id",
+      "root_cause",
+      "schema_version",
+      "security_signal",
+      "service",
+      "severity",
+      "source",
+      "source_dataset",
+      "source_fields",
+      "source_file",
+      "source_structured_file",
+      "source_templates_file",
+      "timestamp",
+      "timestamp_precision",
+      "timestamp_raw",
+      "timestamp_year_missing"
+    ],
+    "top_level_field_counts": {
+      "Linux": 31,
+      "OpenSSH": 31,
+      "OpenStack": 31,
+      "Apache": 31
+    },
+    "nested_field_path_count": 56,
+    "common_nested_fields": [
+      "$",
+      "$.anomaly_label",
+      "$.attributes",
+      "$.component",
+      "$.content",
+      "$.event_id",
+      "$.event_template",
+      "$.event_type",
+      "$.evidence",
+      "$.host",
+      "$.label_confidence",
+      "$.label_source",
+      "$.line_id",
+      "$.pid",
+      "$.process",
+      "$.raw_log",
+      "$.record_id",
+      "$.root_cause",
+      "$.schema_version",
+      "$.security_signal",
+      "$.service",
+      "$.severity",
+      "$.source",
+      "$.source_dataset",
+      "$.source_fields",
+      "$.source_fields.Content",
+      "$.source_fields.EventId",
+      "$.source_fields.EventTemplate",
+      "$.source_fields.LineId",
+      "$.source_fields.Time",
+      "$.source_file",
+      "$.source_structured_file",
+      "$.source_templates_file",
+      "$.timestamp",
+      "$.timestamp_precision",
+      "$.timestamp_raw",
+      "$.timestamp_year_missing"
+    ],
+    "partial_shared_fields": [
+      "$.source_fields.Component",
+      "$.source_fields.Date",
+      "$.source_fields.Level",
+      "$.source_fields.Pid"
+    ],
+    "dataset_specific_fields": {
+      "Linux": [
+        "$.source_fields.Month",
+        "$.source_fields.PID"
+      ],
+      "OpenSSH": [
+        "$.source_fields.Day"
+      ],
+      "OpenStack": [
+        "$.attributes.client_ip",
+        "$.attributes.http_method",
+        "$.attributes.http_status",
+        "$.attributes.http_version",
+        "$.attributes.latency_seconds",
+        "$.attributes.log_record",
+        "$.attributes.request_id",
+        "$.attributes.request_path",
+        "$.attributes.response_bytes",
+        "$.attributes.source_context",
+        "$.source_fields.ADDR",
+        "$.source_fields.Logrecord"
+      ],
+      "Apache": []
+    },
+    "type_variation_fields": [],
+    "field_comparison": {
+      "$": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "object"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          }
+        }
+      },
+      "$.anomaly_label": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.attributes": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "object"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          }
+        }
+      },
+      "$.attributes.client_ip": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 1017,
+            "presence_rate": 0.5085,
+            "types": {
+              "string": 1017
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.http_method": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 1017,
+            "presence_rate": 0.5085,
+            "types": {
+              "string": 1017
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.http_status": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "integer"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 1017,
+            "presence_rate": 0.5085,
+            "types": {
+              "integer": 1017
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.http_version": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 1017,
+            "presence_rate": 0.5085,
+            "types": {
+              "string": 1017
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.latency_seconds": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "number"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 1017,
+            "presence_rate": 0.5085,
+            "types": {
+              "number": 1017
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.log_record": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.request_id": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 1845,
+            "presence_rate": 0.9225,
+            "types": {
+              "string": 1845
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.request_path": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 1017,
+            "presence_rate": 0.5085,
+            "types": {
+              "string": 1017
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.response_bytes": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "integer"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 1017,
+            "presence_rate": 0.5085,
+            "types": {
+              "integer": 1017
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.attributes.source_context": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.component": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.content": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.event_id": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.event_template": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.event_type": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.evidence": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "array"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "array": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "array": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "array": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "array": 2000
+            }
+          }
+        }
+      },
+      "$.host": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.label_confidence": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.label_source": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.line_id": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "integer"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "integer": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "integer": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "integer": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "integer": 2000
+            }
+          }
+        }
+      },
+      "$.pid": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "integer"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "integer": 1849,
+              "null": 151
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "integer": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "integer": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.process": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 1849,
+              "null": 151
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.raw_log": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.record_id": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.root_cause": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.schema_version": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.security_signal": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.service": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 1849,
+              "null": 151
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          }
+        }
+      },
+      "$.severity": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_dataset": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_fields": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "object"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "object": 2000
+            }
+          }
+        }
+      },
+      "$.source_fields.ADDR": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.source_fields.Component": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack"
+        ],
+        "dataset_coverage": 3,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.source_fields.Content": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_fields.Date": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack"
+        ],
+        "dataset_coverage": 3,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.source_fields.Day": {
+        "datasets_present": [
+          "OpenSSH"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": false
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.source_fields.EventId": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_fields.EventTemplate": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_fields.Level": {
+        "datasets_present": [
+          "Linux",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 3,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_fields.LineId": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_fields.Logrecord": {
+        "datasets_present": [
+          "OpenStack"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.source_fields.Month": {
+        "datasets_present": [
+          "Linux"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": false
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.source_fields.PID": {
+        "datasets_present": [
+          "Linux"
+        ],
+        "dataset_coverage": 1,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": false
+          },
+          "OpenStack": {
+            "present": false
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.source_fields.Pid": {
+        "datasets_present": [
+          "OpenSSH",
+          "OpenStack"
+        ],
+        "dataset_coverage": 2,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": false
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": false
+          }
+        }
+      },
+      "$.source_fields.Time": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_file": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_structured_file": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.source_templates_file": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.timestamp": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "null": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.timestamp_precision": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.timestamp_raw": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "string"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "string": 2000
+            }
+          }
+        }
+      },
+      "$.timestamp_year_missing": {
+        "datasets_present": [
+          "Linux",
+          "OpenSSH",
+          "OpenStack",
+          "Apache"
+        ],
+        "dataset_coverage": 4,
+        "non_null_type_union": [
+          "boolean"
+        ],
+        "type_variation": false,
+        "per_dataset": {
+          "Linux": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "boolean": 2000
+            }
+          },
+          "OpenSSH": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "boolean": 2000
+            }
+          },
+          "OpenStack": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "boolean": 2000
+            }
+          },
+          "Apache": {
+            "present": true,
+            "present_records": 2000,
+            "presence_rate": 1.0,
+            "types": {
+              "boolean": 2000
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "datasets": 4,
+    "total_records": 8000,
+    "common_nested_fields": 37,
+    "partial_shared_fields": 4,
+    "type_variation_fields": 0,
+    "integrity_pass": true
+  },
+  "source_data_modified": false,
+  "output_data_modified": false,
+  "model_inference": false,
+  "network_operations": false,
+  "git_staging": false,
+  "git_commits": false
+}

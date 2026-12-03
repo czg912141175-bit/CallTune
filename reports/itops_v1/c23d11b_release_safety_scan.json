@@ -1,0 +1,99 @@
+{
+  "audit": "C2.3D.11B",
+  "status": "PASS",
+  "files_scanned": 7,
+  "record_counts": {
+    "Apache.jsonl": 2000,
+    "Linux.jsonl": 2000,
+    "OpenSSH.jsonl": 2000,
+    "OpenStack.jsonl": 2000
+  },
+  "sha256": {
+    "Apache.jsonl": "a6bb53ef8a958b886b7028532a54fe2911ee9dd49a6d396f189e5ff6121246d2",
+    "Linux.jsonl": "95884ec3d4e56218d95b229a032dcfe5bc6cb86d53bca156df8eae5fa6fd8bcf",
+    "OpenSSH.jsonl": "2111ed4287c30a51783fd9c7e8479f6c5492fbe164901d8827a94023b8200f9e",
+    "OpenStack.jsonl": "47ef2980638fd323bc36037d3cb64fd2b4343d9dfa3470c5b63999e821ad307b"
+  },
+  "findings_by_category": {
+    "email": 0,
+    "ipv4": 0,
+    "private_key": 0,
+    "aws_key": 0,
+    "credential": 0,
+    "bearer_token": 0,
+    "jwt": 0
+  },
+  "file_findings": {
+    "Apache.jsonl": {
+      "email": 0,
+      "ipv4": 0,
+      "private_key": 0,
+      "aws_key": 0,
+      "credential": 0,
+      "bearer_token": 0,
+      "jwt": 0
+    },
+    "Linux.jsonl": {
+      "email": 0,
+      "ipv4": 0,
+      "private_key": 0,
+      "aws_key": 0,
+      "credential": 0,
+      "bearer_token": 0,
+      "jwt": 0
+    },
+    "OpenSSH.jsonl": {
+      "email": 0,
+      "ipv4": 0,
+      "private_key": 0,
+      "aws_key": 0,
+      "credential": 0,
+      "bearer_token": 0,
+      "jwt": 0
+    },
+    "OpenStack.jsonl": {
+      "email": 0,
+      "ipv4": 0,
+      "private_key": 0,
+      "aws_key": 0,
+      "credential": 0,
+      "bearer_token": 0,
+      "jwt": 0
+    }
+  },
+  "metadata_findings": {
+    "data\\itops_v1\\processed\\loghub_release_sanitized_v1\\sanitization_manifest.json": {
+      "email": 0,
+      "ipv4": 0,
+      "private_key": 0,
+      "aws_key": 0,
+      "credential": 0,
+      "bearer_token": 0,
+      "jwt": 0
+    },
+    "data\\itops_v1\\manifests\\loghub_release_sanitization_v1.json": {
+      "email": 0,
+      "ipv4": 0,
+      "private_key": 0,
+      "aws_key": 0,
+      "credential": 0,
+      "bearer_token": 0,
+      "jwt": 0
+    },
+    "reports\\itops_v1\\loghub_release_sanitization_v1.json": {
+      "email": 0,
+      "ipv4": 0,
+      "private_key": 0,
+      "aws_key": 0,
+      "credential": 0,
+      "bearer_token": 0,
+      "jwt": 0
+    }
+  },
+  "embedded_external_manifest_equal": true,
+  "structure_pass": true,
+  "security_pass": true,
+  "source_data_modified": false,
+  "model_inference": false,
+  "network_operations": false
+}

@@ -1,0 +1,10 @@
+﻿{
+  "version": 1,
+  "environment": "local_test_only",
+  "database_path": "data/approvals/calltune_approvals.sqlite3",
+  "default_ttl_seconds": 900,
+  "max_ttl_seconds": 86400,
+  "approver_ids": [
+    "local_test_approver"
+  ]
+}

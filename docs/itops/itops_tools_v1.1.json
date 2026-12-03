@@ -1,0 +1,417 @@
+{
+  "registry_id": "calltune.itops.tools.v1.0",
+  "registry_version": "1.1",
+  "format": "calltune.internal_tool_registry",
+  "json_schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "tools": [
+    {
+      "name": "search_logs",
+      "description": "Search sanitized IT operations logs.",
+      "task_families": [
+        "T02",
+        "T05"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Linux",
+              "OpenSSH",
+              "OpenStack",
+              "Apache"
+            ],
+            "description": "LogHub dataset to search. Must be one of Linux, OpenSSH, OpenStack, or Apache."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Non-empty text query used to match sanitized IT operations log records. Maximum length is 256 characters."
+          },
+          "event_id": {
+            "type": "string",
+            "pattern": "^E[0-9]+$",
+            "description": "Optional LogHub event template identifier, formatted as E followed by one or more digits."
+          },
+          "service": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Optional service or component filter. Maximum length is 128 characters."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "Maximum number of matching records to return. Range: 1-100. Defaults to 20."
+          }
+        },
+        "required": [
+          "source",
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_log_event",
+      "description": "Retrieve one normalized log record.",
+      "task_families": [
+        "T01",
+        "T02",
+        "T05"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Linux",
+              "OpenSSH",
+              "OpenStack",
+              "Apache"
+            ],
+            "description": "LogHub dataset containing the requested normalized log record."
+          },
+          "line_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Positive, one-based LineId identifying the record within the specified dataset."
+          }
+        },
+        "required": [
+          "source",
+          "line_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_server_status",
+      "description": "Retrieve authorized server status.",
+      "task_families": [
+        "T03"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "server_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Identifier of the server whose status is requested. The server must belong to the authorized server allowlist."
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "cpu",
+                "memory",
+                "disk",
+                "network",
+                "uptime",
+                "services"
+              ],
+              "description": "Server component name selected from the defined component enum."
+            },
+            "uniqueItems": true,
+            "description": "Optional list of server components to retrieve. Allowed values: cpu, memory, disk, network, uptime, and services. Values must be unique."
+          }
+        },
+        "required": [
+          "server_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "run_network_diagnostic",
+      "description": "Run a bounded network diagnostic.",
+      "task_families": [
+        "T04"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 253,
+            "description": "Hostname or IP address to diagnose. Must pass the configured target allowlist. Maximum length is 253 characters."
+          },
+          "test_type": {
+            "type": "string",
+            "enum": [
+              "ping",
+              "traceroute",
+              "dns_lookup",
+              "tcp_connect"
+            ],
+            "description": "Network diagnostic operation: ping, traceroute, dns_lookup, or tcp_connect."
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "TCP destination port, from 1 to 65535. Required when test_type is tcp_connect."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 3,
+            "description": "Number of probe attempts where supported. Range: 1-5. Defaults to 3."
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "default": 5,
+            "description": "Diagnostic timeout in seconds. Range: 1-15. Defaults to 5."
+          }
+        },
+        "required": [
+          "target",
+          "test_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_alert_details",
+      "description": "Retrieve an alert and its evidence.",
+      "task_families": [
+        "T05"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "alert_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Identifier of the alert to retrieve. Access authorization must be verified."
+          },
+          "include_evidence": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to include supporting alert evidence in the returned result. Defaults to true."
+          }
+        },
+        "required": [
+          "alert_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_runbook",
+      "description": "Retrieve an approved operational runbook.",
+      "task_families": [
+        "T03",
+        "T04",
+        "T06"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "linux",
+              "openssh",
+              "openstack",
+              "apache",
+              "network"
+            ],
+            "description": "Operational platform associated with the requested runbook: linux, openssh, openstack, apache, or network."
+          },
+          "issue_type": {
+            "type": "string",
+            "enum": [
+              "ssh_authentication_failure",
+              "ssh_invalid_user",
+              "linux_service_failure",
+              "disk_usage_high",
+              "cpu_usage_high",
+              "memory_pressure",
+              "dns_resolution_failure",
+              "host_unreachable",
+              "route_failure",
+              "tcp_connection_failure",
+              "http_4xx",
+              "http_5xx",
+              "apache_worker_error",
+              "openstack_api_error",
+              "unknown"
+            ],
+            "description": "Supported incident or fault category. Must be compatible with the selected platform."
+          }
+        },
+        "required": [
+          "platform",
+          "issue_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_ticket",
+      "description": "Submit a new incident ticket for approval.",
+      "task_families": [
+        "T06"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Short incident ticket title. Required; maximum length is 200 characters."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Detailed incident description, including observed symptoms and relevant findings. Required; maximum length is 2000 characters."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "description": "Incident severity: low, medium, high, or critical."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "linux",
+              "network",
+              "security",
+              "cloud",
+              "web_service",
+              "other"
+            ],
+            "description": "Incident category: linux, network, security, cloud, web_service, or other."
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Non-empty identifier referencing one supporting evidence item."
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true,
+            "description": "Unique references to supporting evidence. At least 1 and at most 20 references are required. References must resolve to accessible evidence."
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "severity",
+          "category",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_ticket",
+      "description": "Submit a ticket update for approval.",
+      "task_families": [
+        "T06"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Identifier of the existing incident ticket to update."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "in_progress",
+              "resolved",
+              "closed"
+            ],
+            "description": "Requested ticket status: open, in_progress, resolved, or closed. The change requires approval."
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Optional explanatory comment accompanying the requested status change. Maximum length is 1000 characters."
+          }
+        },
+        "required": [
+          "ticket_id",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "execution_policy": {
+    "search_logs": {
+      "mode": "read_only",
+      "approval_required": false
+    },
+    "get_log_event": {
+      "mode": "read_only",
+      "approval_required": false
+    },
+    "get_server_status": {
+      "mode": "read_only",
+      "approval_required": false,
+      "server_allowlist_required": true
+    },
+    "run_network_diagnostic": {
+      "mode": "bounded_probe",
+      "approval_required": false,
+      "target_allowlist_required": true,
+      "rate_limit_required": true,
+      "constraints": {
+        "tcp_connect_requires_port": true,
+        "max_count": 5,
+        "max_timeout_seconds": 15
+      }
+    },
+    "get_alert_details": {
+      "mode": "read_only",
+      "approval_required": false,
+      "access_control_required": true
+    },
+    "get_runbook": {
+      "mode": "read_only",
+      "approval_required": false
+    },
+    "create_ticket": {
+      "mode": "write",
+      "approval_required": true,
+      "evidence_required": true
+    },
+    "update_ticket": {
+      "mode": "write",
+      "approval_required": true
+    }
+  },
+  "global_restrictions": {
+    "arbitrary_shell_execution": false,
+    "destructive_operations": false,
+    "unrestricted_network_scanning": false,
+    "model_self_approval": false
+  }
+}

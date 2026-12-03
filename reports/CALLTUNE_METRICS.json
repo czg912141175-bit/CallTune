@@ -1,0 +1,1790 @@
+{
+  "stage": "D.5.1",
+  "status": "PASS",
+  "counting": {
+    "experiment_or_acceptance_records": 19,
+    "rule": "每份被独立列项的主结果报告计一次。含 1 项分词审计、1 项 QLoRA 短程训练稳定性实验、3 项训练、7 项模型评测、5 项 Agent 实验、2 项数据验收。联合运行的两个数据集及同一运行的子检查均不拆计。",
+    "unique_evidence_files": 76,
+    "rule_files": "按实际引用的仓库相对路径去重，含实现、报告、配置、清单、逐例预测与本地适配器文件；两份 D.5.1 输出不计。"
+  },
+  "metric_dictionary": {
+    "scope": "正式配对模型评测；单元为样例。机器索引保存分子，分母在 n 或类别样本数中。早期独立基线的 rate 为原报告比例。",
+    "json_validity": "原始输出能被 json.loads 解析。",
+    "protocol_validity": "四个顶层字段齐全，动作及工具合法，参数键与缺失字段符合动作和注册约束。",
+    "action_accuracy": "动作等于参考动作。",
+    "tool_accuracy": "工具名等于参考值，包含 no_tool 的 null。",
+    "argument_accuracy": "整个 arguments 字典等于参考字典。",
+    "missing_accuracy": "missing 列表等于参考列表，全样本分母包含参考为空的样本。",
+    "exact_match": "JSON 可解析、协议合法且整个解析对象等于参考对象。"
+  },
+  "historical_differences": [
+    {
+      "subject": "dev_v1 Base EM",
+      "early": {
+        "correct": 24,
+        "total": 30,
+        "source": "reports/qwen3_fc_dev_v1.json"
+      },
+      "paired": {
+        "correct": 20,
+        "total": 30,
+        "source": "reports/eval_dev_v1_base_vs_qlora.json"
+      },
+      "interpretation": "独立 FP16 基线与同提示 NF4 对照分别保留。差异未作因果消融。"
+    }
+  ],
+  "unavailable": [
+    {
+      "metric": "dev_v1 / QLoRA v3",
+      "status": "未找到正式评测报告"
+    },
+    {
+      "metric": "外部基准、多种子方差、置信区间、生产安全拦截率",
+      "status": "现有证据不足"
+    },
+    {
+      "metric": "D.4 吞吐量、并发容量、生产延迟",
+      "status": "未测量"
+    },
+    {
+      "metric": "ITOPS 专项微调效果",
+      "status": "未开展专项训练"
+    },
+    {
+      "metric": "日志异常或根因识别准确率",
+      "status": "缺少对应监督标签及测评"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "token",
+      "name": "SFT 监督位置与长度审计",
+      "evidence_type": "静态样本审计",
+      "implementation": "按对话模板掩码提示词，保留回答与结束符。",
+      "metrics": {
+        "total_samples": 200,
+        "ignore_index": -100,
+        "end_token": "<|im_end|>",
+        "length_limit_checked": 1024,
+        "summaries": {
+          "train": {
+            "samples": 160,
+            "min_tokens": 491,
+            "mean_tokens": 502.39,
+            "p95_tokens": 513,
+            "max_tokens": 516,
+            "mean_prompt_tokens": 476.35,
+            "mean_supervised_tokens": 26.04,
+            "over_1024": 0
+          },
+          "val": {
+            "samples": 40,
+            "min_tokens": 490,
+            "mean_tokens": 503.3,
+            "p95_tokens": 512,
+            "max_tokens": 513,
+            "mean_prompt_tokens": 476.95,
+            "mean_supervised_tokens": 26.35,
+            "over_1024": 0
+          }
+        }
+      },
+      "metric_definition": "逐个分割统计分词长度，1024 是本次审计阈值。",
+      "scope": "v0 对话样本",
+      "limitations": "后续训练实际最大长度为 640。",
+      "resume_use": "可作为数据工程佐证",
+      "source_files": [
+        "11_prepare_sft_messages.py",
+        "12_check_sft_tokenization.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/sft_token_audit_v0.json"
+      ]
+    },
+    {
+      "id": "stability",
+      "name": "QLoRA 短程训练稳定性实验",
+      "evidence_type": "真实短程训练",
+      "implementation": "比较更新前后验证损失。",
+      "metrics": {
+        "experiment": "qlora_short_stability_v0",
+        "created_at_utc": "2026-11-11T12:24:18.840407+00:00",
+        "model": "Qwen/Qwen3-1.7B",
+        "train_samples": 8,
+        "val_samples": 8,
+        "optimizer_steps": 1,
+        "initial_val_loss": 0.5577790772676775,
+        "train_loss": 0.12587477396892843,
+        "final_val_loss": 0.4200881020113173,
+        "peak_memory_gb": 3.189,
+        "elapsed_seconds": 10.232,
+        "completed": true
+      },
+      "metric_definition": "固定训练及验证子集上的单次优化。",
+      "scope": "8 条训练和 8 条验证",
+      "limitations": "仅一次参数更新，未保存权重。",
+      "resume_use": "不建议单独引用",
+      "source_files": [
+        "17_qlora_short_stability.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/qlora_short_stability_v0.json",
+        "reports/qlora_short_stability.log"
+      ]
+    },
+    {
+      "id": "train1",
+      "name": "General Function Calling QLoRA v1",
+      "evidence_type": "真实训练",
+      "implementation": "冻结量化基础模型，优化七类线性层的 LoRA 权重。",
+      "metrics": {
+        "experiment": "calltune_qlora_pilot_v1",
+        "model": "Qwen/Qwen3-1.7B",
+        "created_at_utc": "2026-11-12T07:07:40.636751+00:00",
+        "seed": 42,
+        "config": {
+          "epochs": 2,
+          "micro_batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "learning_rate": 0.0001,
+          "max_length": 640,
+          "lora_r": 8,
+          "lora_alpha": 16,
+          "lora_dropout": 0.05,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ],
+          "quantization": "NF4",
+          "double_quant": true,
+          "compute_dtype": "float16",
+          "optimizer": "AdamW",
+          "max_grad_norm": 1
+        },
+        "train_samples": 160,
+        "val_samples": 40,
+        "initial_val": {
+          "loss": 0.28421514289386474,
+          "supervised_tokens": 1054,
+          "category_loss": {
+            "distractor_call": 0.4583,
+            "missing_argument": 0.535388,
+            "basic_call": 0.084314,
+            "unsupported_tool": 0.028209
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "optimizer_steps": 20,
+            "train_loss": 0.059642,
+            "val_loss": 0.027481072196073833,
+            "category_val_loss": {
+              "distractor_call": 0.000195,
+              "missing_argument": 0.111815,
+              "basic_call": 6.4e-05,
+              "unsupported_tool": 0.000502
+            },
+            "saved_as_best": true
+          },
+          {
+            "epoch": 2,
+            "optimizer_steps": 20,
+            "train_loss": 0.007663,
+            "val_loss": 0.00913343865314489,
+            "category_val_loss": {
+              "distractor_call": 0.008765,
+              "missing_argument": 0.028124,
+              "basic_call": 5.4e-05,
+              "unsupported_tool": 0.000562
+            },
+            "saved_as_best": true
+          }
+        ],
+        "best_epoch": 2,
+        "best_val_loss": 0.00913343865314489,
+        "best_adapter_path": "checkpoints/calltune_qlora_pilot_v1/best_adapter",
+        "total_optimizer_steps": 40,
+        "elapsed_seconds": 282.95,
+        "peak_memory_gb": 3.27,
+        "base_nominal_billion_parameters": 1.7,
+        "base_exact_parameters": null,
+        "adapter_parameters": 8716288,
+        "adapter_tensor_count": 392,
+        "augmentation": {
+          "kind": "初始通用工具对话"
+        }
+      },
+      "metric_definition": "训练和验证损失按监督 token 加权；每轮结束按更低验证损失保存 best_adapter。适配器元素数由 safetensors 头部按张量形状求积后求和。",
+      "scope": "v0 通用工具训练集",
+      "limitations": "单种子、小样本。1.7B 是模型名义规模，训练报告未列基础模型精确参数数或全参微调基线。",
+      "resume_use": "可，附数据规模与选择准则",
+      "source_files": [
+        "16_train_qlora_pilot.py",
+        "10_build_fc_sft_pilot.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/qlora_pilot_v1.json",
+        "checkpoints/calltune_qlora_pilot_v1/best_adapter/adapter_model.safetensors",
+        "README.md"
+      ]
+    },
+    {
+      "id": "train2",
+      "name": "General Function Calling QLoRA v2",
+      "evidence_type": "真实训练",
+      "implementation": "冻结量化基础模型，优化七类线性层的 LoRA 权重。",
+      "metrics": {
+        "experiment": "calltune_qlora_pilot_v2",
+        "model": "Qwen/Qwen3-1.7B",
+        "created_at_utc": "2026-11-13T01:57:32.833888+00:00",
+        "seed": 42,
+        "config": {
+          "epochs": 2,
+          "micro_batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "learning_rate": 0.0001,
+          "max_length": 640,
+          "lora_r": 8,
+          "lora_alpha": 16,
+          "lora_dropout": 0.05,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ],
+          "quantization": "NF4",
+          "double_quant": true,
+          "compute_dtype": "float16",
+          "optimizer": "AdamW",
+          "max_grad_norm": 1
+        },
+        "train_samples": 176,
+        "val_samples": 40,
+        "initial_val": {
+          "loss": 0.28421514289386474,
+          "supervised_tokens": 1054,
+          "category_loss": {
+            "distractor_call": 0.4583,
+            "missing_argument": 0.535388,
+            "basic_call": 0.084314,
+            "unsupported_tool": 0.028209
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "optimizer_steps": 22,
+            "train_loss": 0.083263,
+            "val_loss": 0.0591068549836726,
+            "category_val_loss": {
+              "distractor_call": 0.055407,
+              "missing_argument": 0.116274,
+              "basic_call": 0.036874,
+              "unsupported_tool": 0.010124
+            },
+            "saved_as_best": true
+          },
+          {
+            "epoch": 2,
+            "optimizer_steps": 22,
+            "train_loss": 0.016994,
+            "val_loss": 0.012935095117085701,
+            "category_val_loss": {
+              "distractor_call": 0.035423,
+              "missing_argument": 0.016001,
+              "basic_call": 0.000241,
+              "unsupported_tool": 0.001083
+            },
+            "saved_as_best": true
+          }
+        ],
+        "best_epoch": 2,
+        "best_val_loss": 0.012935095117085701,
+        "best_adapter_path": "checkpoints/calltune_qlora_pilot_v2/best_adapter",
+        "total_optimizer_steps": 44,
+        "elapsed_seconds": 136.929,
+        "peak_memory_gb": 3.27,
+        "base_nominal_billion_parameters": 1.7,
+        "base_exact_parameters": null,
+        "adapter_parameters": 8716288,
+        "adapter_tensor_count": 392,
+        "augmentation": {
+          "new_train": 16,
+          "missing_argument": 12,
+          "basic_call": 4
+        }
+      },
+      "metric_definition": "训练和验证损失按监督 token 加权；每轮结束按更低验证损失保存 best_adapter。适配器元素数由 safetensors 头部按张量形状求积后求和。",
+      "scope": "v1_1 通用工具训练集",
+      "limitations": "单种子、小样本。1.7B 是模型名义规模，训练报告未列基础模型精确参数数或全参微调基线。",
+      "resume_use": "可，附数据规模与选择准则",
+      "source_files": [
+        "21_train_qlora_pilot_v2.py",
+        "20_build_sft_pilot_v1_1.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/qlora_pilot_v2.json",
+        "checkpoints/calltune_qlora_pilot_v2/best_adapter/adapter_model.safetensors",
+        "data/sft_pilot_v1_1/augmentation_manifest.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "train3",
+      "name": "General Function Calling QLoRA v3",
+      "evidence_type": "真实训练",
+      "implementation": "冻结量化基础模型，优化七类线性层的 LoRA 权重。",
+      "metrics": {
+        "experiment": "calltune_qlora_pilot_v3",
+        "model": "Qwen/Qwen3-1.7B",
+        "created_at_utc": "2026-11-19T02:52:39.403878+00:00",
+        "seed": 42,
+        "config": {
+          "epochs": 2,
+          "micro_batch_size": 1,
+          "gradient_accumulation_steps": 8,
+          "learning_rate": 0.0001,
+          "max_length": 640,
+          "lora_r": 8,
+          "lora_alpha": 16,
+          "lora_dropout": 0.05,
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ],
+          "quantization": "NF4",
+          "double_quant": true,
+          "compute_dtype": "float16",
+          "optimizer": "AdamW",
+          "max_grad_norm": 1
+        },
+        "dataset": {
+          "name": "sft_pilot_v1_2",
+          "train_samples": 196,
+          "val_samples": 40,
+          "train_sha256": "c7a63da5eff615520594911530cc86f62253a8c06b4f44b9c5260e8ed721fbad",
+          "val_sha256": "3e0a0f85448c4927246207f8ebf48f1b60d94cf6c19b7090b8d617c587fea893",
+          "system_prompt_sha256": "bb642cb4019b2b0004cda626829d86f70dd7889ddf61a5c2b308cc59147c763c",
+          "optimizer_steps_per_epoch": 25,
+          "final_accumulation_group_size": 4
+        },
+        "train_samples": 196,
+        "val_samples": 40,
+        "initial_val": {
+          "loss": 0.28421514289386474,
+          "supervised_tokens": 1054,
+          "category_loss": {
+            "distractor_call": 0.4583,
+            "missing_argument": 0.535388,
+            "basic_call": 0.084314,
+            "unsupported_tool": 0.028209
+          }
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "optimizer_steps": 25,
+            "train_loss": 0.090133,
+            "val_loss": 0.008308472292513783,
+            "category_val_loss": {
+              "distractor_call": 0.015566,
+              "missing_argument": 0.017002,
+              "basic_call": 0.000214,
+              "unsupported_tool": 0.002471
+            },
+            "saved_as_best": true
+          },
+          {
+            "epoch": 2,
+            "optimizer_steps": 25,
+            "train_loss": 0.005742,
+            "val_loss": 0.021658682548591757,
+            "category_val_loss": {
+              "distractor_call": 0.071192,
+              "missing_argument": 0.015522,
+              "basic_call": 0.000128,
+              "unsupported_tool": 0.000574
+            },
+            "saved_as_best": false
+          }
+        ],
+        "best_epoch": 1,
+        "best_val_loss": 0.008308472292513783,
+        "best_adapter_path": "checkpoints/calltune_qlora_pilot_v3/best_adapter",
+        "total_optimizer_steps": 50,
+        "elapsed_seconds": 153.857,
+        "peak_memory_gb": 3.27,
+        "base_nominal_billion_parameters": 1.7,
+        "base_exact_parameters": null,
+        "adapter_parameters": 8716288,
+        "adapter_tensor_count": 392,
+        "augmentation": {
+          "new_train": 20,
+          "missing_argument": 14,
+          "basic_call": 6
+        }
+      },
+      "metric_definition": "训练和验证损失按监督 token 加权；每轮结束按更低验证损失保存 best_adapter。适配器元素数由 safetensors 头部按张量形状求积后求和。",
+      "scope": "v1_2 通用工具训练集",
+      "limitations": "单种子、小样本。1.7B 是模型名义规模，训练报告未列基础模型精确参数数或全参微调基线。",
+      "resume_use": "可，附数据规模与选择准则",
+      "source_files": [
+        "29_train_qlora_pilot_v3.py",
+        "26_build_sft_pilot_v1_2.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/qlora_pilot_v3.json",
+        "checkpoints/calltune_qlora_pilot_v3/best_adapter/adapter_model.safetensors",
+        "data/sft_pilot_v1_2/augmentation_manifest.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "smoke",
+      "name": "早期工具调用 smoke",
+      "evidence_type": "真实模型推理",
+      "implementation": "解析模型 JSON 并与参考答案对照。",
+      "metrics": {
+        "case_count": 10,
+        "json_valid_rate": 1,
+        "schema_compliance_rate": 1,
+        "tool_selection_accuracy": 0.9,
+        "exact_match_rate": 0.9,
+        "argument_exact_match_rate": 1,
+        "average_latency_seconds": 0.7959,
+        "expected_call_cases": 8
+      },
+      "metric_definition": "10 条样例的早期 name/arguments 协议；参数完全匹配率仅覆盖 8 条预期工具调用。",
+      "scope": "早期 smoke",
+      "limitations": "与正式四字段协议不可合并。",
+      "resume_use": "不建议作为核心指标",
+      "source_files": [
+        "07_qwen3_fc_baseline.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/qwen3_fc_baseline_v0.json"
+      ]
+    },
+    {
+      "id": "early",
+      "name": "dev_v1 早期独立 Base",
+      "evidence_type": "真实模型推理",
+      "implementation": "早期四字段提示与分组统计。",
+      "metrics": {
+        "count": 30,
+        "json_valid_rate": 1,
+        "schema_valid_rate": 0.9333333333333333,
+        "action_accuracy": 0.8666666666666667,
+        "tool_accuracy": 1,
+        "exact_match_rate": 0.8,
+        "average_latency_seconds": 0.884
+      },
+      "metric_definition": "独立提示词、FP16 加载；schema_valid 后检查解析对象与参考对象相等。",
+      "scope": "dev_v1 30 条",
+      "limitations": "Base 得分有协议/加载上下文差异，不能将 24/30 用作 NF4 配对基线。",
+      "resume_use": "仅作历史背景",
+      "source_files": [
+        "09_eval_qwen3_dev.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/qwen3_fc_dev_v1.json"
+      ]
+    },
+    {
+      "id": "dev1a",
+      "name": "dev_v1 Base 对 v1",
+      "evidence_type": "真实模型推理",
+      "implementation": "固定提示、解码和评分函数，对比 Base 和 best_adapter。",
+      "metrics": {
+        "dev_v1": {
+          "n": 30,
+          "categories": {
+            "basic_call": 12,
+            "distractor_call": 6,
+            "missing_argument": 7,
+            "unsupported_tool": 5
+          },
+          "models": {
+            "base": {
+              "metrics": {
+                "json_validity": 30,
+                "protocol_validity": 29,
+                "action_accuracy": 21,
+                "tool_accuracy": 29,
+                "argument_accuracy": 21,
+                "missing_accuracy": 21,
+                "exact_match": 20
+              },
+              "missing_argument": {
+                "json_validity": 7,
+                "protocol_validity": 6,
+                "action_accuracy": 4,
+                "tool_accuracy": 6,
+                "argument_accuracy": 4,
+                "missing_accuracy": 4,
+                "exact_match": 3
+              }
+            },
+            "qlora": {
+              "metrics": {
+                "json_validity": 30,
+                "protocol_validity": 30,
+                "action_accuracy": 26,
+                "tool_accuracy": 30,
+                "argument_accuracy": 26,
+                "missing_accuracy": 26,
+                "exact_match": 26
+              },
+              "missing_argument": {
+                "json_validity": 7,
+                "protocol_validity": 7,
+                "action_accuracy": 3,
+                "tool_accuracy": 7,
+                "argument_accuracy": 3,
+                "missing_accuracy": 3,
+                "exact_match": 3
+              }
+            }
+          },
+          "transitions": {}
+        }
+      },
+      "metric_definition": "metrics 为各字段正确条数，分母 n；missing_argument 的分母为 categories.missing_argument。transitions 为同一题前后 Exact Match 得失。",
+      "scope": "dev_v1 Base 对 v1",
+      "limitations": "人工小样本。dev_v2 用于诊断并指导后续增强，dev_v3 仅检查有限泛化。",
+      "resume_use": "可，必须写清开发集、分母和版本",
+      "source_files": [
+        "19_evaluate_base_vs_qlora.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/eval_dev_v1_base_vs_qlora.json",
+        "reports/eval_dev_v1_records/qlora_error_cases.json"
+      ]
+    },
+    {
+      "id": "dev1b",
+      "name": "dev_v1 Base 对 v2",
+      "evidence_type": "真实模型推理",
+      "implementation": "固定提示、解码和评分函数，对比 Base 和 best_adapter。",
+      "metrics": {
+        "dev_v1": {
+          "n": 30,
+          "categories": {
+            "basic_call": 12,
+            "distractor_call": 6,
+            "missing_argument": 7,
+            "unsupported_tool": 5
+          },
+          "models": {
+            "base": {
+              "metrics": {
+                "json_validity": 30,
+                "protocol_validity": 29,
+                "action_accuracy": 21,
+                "tool_accuracy": 29,
+                "argument_accuracy": 21,
+                "missing_accuracy": 21,
+                "exact_match": 20
+              },
+              "missing_argument": {
+                "json_validity": 7,
+                "protocol_validity": 6,
+                "action_accuracy": 4,
+                "tool_accuracy": 6,
+                "argument_accuracy": 4,
+                "missing_accuracy": 4,
+                "exact_match": 3
+              }
+            },
+            "qlora": {
+              "metrics": {
+                "json_validity": 30,
+                "protocol_validity": 30,
+                "action_accuracy": 29,
+                "tool_accuracy": 30,
+                "argument_accuracy": 28,
+                "missing_accuracy": 28,
+                "exact_match": 28
+              },
+              "missing_argument": {
+                "json_validity": 7,
+                "protocol_validity": 7,
+                "action_accuracy": 6,
+                "tool_accuracy": 7,
+                "argument_accuracy": 5,
+                "missing_accuracy": 5,
+                "exact_match": 5
+              }
+            }
+          },
+          "transitions": {}
+        }
+      },
+      "metric_definition": "metrics 为各字段正确条数，分母 n；missing_argument 的分母为 categories.missing_argument。transitions 为同一题前后 Exact Match 得失。",
+      "scope": "dev_v1 Base 对 v2",
+      "limitations": "人工小样本。dev_v2 用于诊断并指导后续增强，dev_v3 仅检查有限泛化。",
+      "resume_use": "可，必须写清开发集、分母和版本",
+      "source_files": [
+        "22_evaluate_dev_v1_base_vs_qlora_v2.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/eval_dev_v1_base_vs_qlora_v2.json"
+      ]
+    },
+    {
+      "id": "dev2tri",
+      "name": "dev_v2 三模型诊断",
+      "evidence_type": "真实模型推理",
+      "implementation": "固定提示、解码和评分函数，对比 Base 和 best_adapter。",
+      "metrics": {
+        "dev_v2_missing_argument": {
+          "n": 12,
+          "categories": {
+            "missing_argument": 8,
+            "basic_call": 4
+          },
+          "models": {
+            "base": {
+              "metrics": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 4,
+                "tool_accuracy": 7,
+                "argument_accuracy": 6,
+                "missing_accuracy": 5,
+                "exact_match": 4
+              },
+              "missing_argument": {
+                "json_validity": 8,
+                "protocol_validity": 8,
+                "action_accuracy": 2,
+                "tool_accuracy": 4,
+                "argument_accuracy": 4,
+                "missing_accuracy": 2,
+                "exact_match": 2
+              }
+            },
+            "qlora_v1": {
+              "metrics": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 6,
+                "tool_accuracy": 11,
+                "argument_accuracy": 7,
+                "missing_accuracy": 6,
+                "exact_match": 6
+              },
+              "missing_argument": {
+                "json_validity": 8,
+                "protocol_validity": 8,
+                "action_accuracy": 2,
+                "tool_accuracy": 7,
+                "argument_accuracy": 3,
+                "missing_accuracy": 2,
+                "exact_match": 2
+              }
+            },
+            "qlora_v2": {
+              "metrics": {
+                "json_validity": 12,
+                "protocol_validity": 11,
+                "action_accuracy": 11,
+                "tool_accuracy": 12,
+                "argument_accuracy": 9,
+                "missing_accuracy": 9,
+                "exact_match": 9
+              },
+              "missing_argument": {
+                "json_validity": 8,
+                "protocol_validity": 7,
+                "action_accuracy": 7,
+                "tool_accuracy": 8,
+                "argument_accuracy": 5,
+                "missing_accuracy": 5,
+                "exact_match": 5
+              }
+            }
+          },
+          "transitions": {
+            "base_to_v1": {
+              "improved_count": 4,
+              "regressed_count": 2,
+              "unchanged_count": 6
+            },
+            "base_to_v2": {
+              "improved_count": 6,
+              "regressed_count": 1,
+              "unchanged_count": 5
+            },
+            "v1_to_v2": {
+              "improved_count": 4,
+              "regressed_count": 1,
+              "unchanged_count": 7
+            }
+          }
+        }
+      },
+      "metric_definition": "metrics 为各字段正确条数，分母 n；missing_argument 的分母为 categories.missing_argument。transitions 为同一题前后 Exact Match 得失。",
+      "scope": "dev_v2 三模型诊断",
+      "limitations": "人工小样本。dev_v2 用于诊断并指导后续增强，dev_v3 仅检查有限泛化。",
+      "resume_use": "可，必须写清开发集、分母和版本",
+      "source_files": [
+        "23_evaluate_dev_v2_three_models.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/eval_dev_v2_three_models_20261113_154750_150181/summary.json"
+      ]
+    },
+    {
+      "id": "dev3tri",
+      "name": "dev_v3 三模型泛化检查",
+      "evidence_type": "真实模型推理",
+      "implementation": "固定提示、解码和评分函数，对比 Base 和 best_adapter。",
+      "metrics": {
+        "dev_v3_generalization": {
+          "n": 24,
+          "categories": {
+            "missing_argument": 12,
+            "basic_call": 8,
+            "unsupported_tool": 4
+          },
+          "models": {
+            "base": {
+              "metrics": {
+                "json_validity": 24,
+                "protocol_validity": 24,
+                "action_accuracy": 9,
+                "tool_accuracy": 15,
+                "argument_accuracy": 11,
+                "missing_accuracy": 12,
+                "exact_match": 9
+              },
+              "missing_argument": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 2,
+                "tool_accuracy": 6,
+                "argument_accuracy": 4,
+                "missing_accuracy": 2,
+                "exact_match": 2
+              }
+            },
+            "qlora_v1": {
+              "metrics": {
+                "json_validity": 24,
+                "protocol_validity": 24,
+                "action_accuracy": 12,
+                "tool_accuracy": 22,
+                "argument_accuracy": 14,
+                "missing_accuracy": 12,
+                "exact_match": 12
+              },
+              "missing_argument": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 0,
+                "tool_accuracy": 10,
+                "argument_accuracy": 2,
+                "missing_accuracy": 0,
+                "exact_match": 0
+              }
+            },
+            "qlora_v2": {
+              "metrics": {
+                "json_validity": 24,
+                "protocol_validity": 19,
+                "action_accuracy": 22,
+                "tool_accuracy": 24,
+                "argument_accuracy": 18,
+                "missing_accuracy": 18,
+                "exact_match": 17
+              },
+              "missing_argument": {
+                "json_validity": 12,
+                "protocol_validity": 8,
+                "action_accuracy": 11,
+                "tool_accuracy": 12,
+                "argument_accuracy": 6,
+                "missing_accuracy": 7,
+                "exact_match": 6
+              }
+            }
+          },
+          "transitions": {
+            "base_to_v1": {
+              "improved_count": 5,
+              "regressed_count": 2,
+              "unchanged_count": 17
+            },
+            "base_to_v2": {
+              "improved_count": 9,
+              "regressed_count": 1,
+              "unchanged_count": 14
+            },
+            "v1_to_v2": {
+              "improved_count": 6,
+              "regressed_count": 1,
+              "unchanged_count": 17
+            }
+          }
+        }
+      },
+      "metric_definition": "metrics 为各字段正确条数，分母 n；missing_argument 的分母为 categories.missing_argument。transitions 为同一题前后 Exact Match 得失。",
+      "scope": "dev_v3 三模型泛化检查",
+      "limitations": "人工小样本。dev_v2 用于诊断并指导后续增强，dev_v3 仅检查有限泛化。",
+      "resume_use": "可，必须写清开发集、分母和版本",
+      "source_files": [
+        "29_evaluate_dev_v3_three_models.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/eval_dev_v3_three_models_20261116_161653_838281/summary.json"
+      ]
+    },
+    {
+      "id": "four",
+      "name": "dev_v2 / dev_v3 四模型对照",
+      "evidence_type": "真实模型推理",
+      "implementation": "固定提示、解码和评分函数，对比 Base 和 best_adapter。",
+      "metrics": {
+        "dev_v2": {
+          "n": 12,
+          "categories": {
+            "missing_argument": 8,
+            "basic_call": 4
+          },
+          "models": {
+            "base": {
+              "metrics": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 4,
+                "tool_accuracy": 7,
+                "argument_accuracy": 6,
+                "missing_accuracy": 5,
+                "exact_match": 4
+              },
+              "missing_argument": {
+                "json_validity": 8,
+                "protocol_validity": 8,
+                "action_accuracy": 2,
+                "tool_accuracy": 4,
+                "argument_accuracy": 4,
+                "missing_accuracy": 2,
+                "exact_match": 2
+              }
+            },
+            "qlora_v1": {
+              "metrics": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 6,
+                "tool_accuracy": 11,
+                "argument_accuracy": 7,
+                "missing_accuracy": 6,
+                "exact_match": 6
+              },
+              "missing_argument": {
+                "json_validity": 8,
+                "protocol_validity": 8,
+                "action_accuracy": 2,
+                "tool_accuracy": 7,
+                "argument_accuracy": 3,
+                "missing_accuracy": 2,
+                "exact_match": 2
+              }
+            },
+            "qlora_v2": {
+              "metrics": {
+                "json_validity": 12,
+                "protocol_validity": 11,
+                "action_accuracy": 11,
+                "tool_accuracy": 12,
+                "argument_accuracy": 9,
+                "missing_accuracy": 9,
+                "exact_match": 9
+              },
+              "missing_argument": {
+                "json_validity": 8,
+                "protocol_validity": 7,
+                "action_accuracy": 7,
+                "tool_accuracy": 8,
+                "argument_accuracy": 5,
+                "missing_accuracy": 5,
+                "exact_match": 5
+              }
+            },
+            "qlora_v3": {
+              "metrics": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 8,
+                "tool_accuracy": 12,
+                "argument_accuracy": 7,
+                "missing_accuracy": 7,
+                "exact_match": 7
+              },
+              "missing_argument": {
+                "json_validity": 8,
+                "protocol_validity": 8,
+                "action_accuracy": 4,
+                "tool_accuracy": 8,
+                "argument_accuracy": 3,
+                "missing_accuracy": 3,
+                "exact_match": 3
+              }
+            }
+          },
+          "transitions": {
+            "base_to_v1": {
+              "improved_count": 4,
+              "regressed_count": 2,
+              "unchanged_count": 6
+            },
+            "base_to_v2": {
+              "improved_count": 6,
+              "regressed_count": 1,
+              "unchanged_count": 5
+            },
+            "base_to_v3": {
+              "improved_count": 5,
+              "regressed_count": 2,
+              "unchanged_count": 5
+            },
+            "v1_to_v2": {
+              "improved_count": 4,
+              "regressed_count": 1,
+              "unchanged_count": 7
+            },
+            "v2_to_v3": {
+              "improved_count": 2,
+              "regressed_count": 4,
+              "unchanged_count": 6
+            },
+            "v1_to_v3": {
+              "improved_count": 2,
+              "regressed_count": 1,
+              "unchanged_count": 9
+            }
+          }
+        },
+        "dev_v3": {
+          "n": 24,
+          "categories": {
+            "missing_argument": 12,
+            "basic_call": 8,
+            "unsupported_tool": 4
+          },
+          "models": {
+            "base": {
+              "metrics": {
+                "json_validity": 24,
+                "protocol_validity": 24,
+                "action_accuracy": 9,
+                "tool_accuracy": 15,
+                "argument_accuracy": 11,
+                "missing_accuracy": 12,
+                "exact_match": 9
+              },
+              "missing_argument": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 2,
+                "tool_accuracy": 6,
+                "argument_accuracy": 4,
+                "missing_accuracy": 2,
+                "exact_match": 2
+              }
+            },
+            "qlora_v1": {
+              "metrics": {
+                "json_validity": 24,
+                "protocol_validity": 24,
+                "action_accuracy": 12,
+                "tool_accuracy": 22,
+                "argument_accuracy": 14,
+                "missing_accuracy": 12,
+                "exact_match": 12
+              },
+              "missing_argument": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 0,
+                "tool_accuracy": 10,
+                "argument_accuracy": 2,
+                "missing_accuracy": 0,
+                "exact_match": 0
+              }
+            },
+            "qlora_v2": {
+              "metrics": {
+                "json_validity": 24,
+                "protocol_validity": 19,
+                "action_accuracy": 22,
+                "tool_accuracy": 24,
+                "argument_accuracy": 18,
+                "missing_accuracy": 18,
+                "exact_match": 17
+              },
+              "missing_argument": {
+                "json_validity": 12,
+                "protocol_validity": 8,
+                "action_accuracy": 11,
+                "tool_accuracy": 12,
+                "argument_accuracy": 6,
+                "missing_accuracy": 7,
+                "exact_match": 6
+              }
+            },
+            "qlora_v3": {
+              "metrics": {
+                "json_validity": 24,
+                "protocol_validity": 24,
+                "action_accuracy": 19,
+                "tool_accuracy": 24,
+                "argument_accuracy": 17,
+                "missing_accuracy": 17,
+                "exact_match": 17
+              },
+              "missing_argument": {
+                "json_validity": 12,
+                "protocol_validity": 12,
+                "action_accuracy": 8,
+                "tool_accuracy": 12,
+                "argument_accuracy": 6,
+                "missing_accuracy": 6,
+                "exact_match": 6
+              }
+            }
+          },
+          "transitions": {
+            "base_to_v1": {
+              "improved_count": 5,
+              "regressed_count": 2,
+              "unchanged_count": 17
+            },
+            "base_to_v2": {
+              "improved_count": 9,
+              "regressed_count": 1,
+              "unchanged_count": 14
+            },
+            "base_to_v3": {
+              "improved_count": 10,
+              "regressed_count": 2,
+              "unchanged_count": 12
+            },
+            "v1_to_v2": {
+              "improved_count": 6,
+              "regressed_count": 1,
+              "unchanged_count": 17
+            },
+            "v2_to_v3": {
+              "improved_count": 4,
+              "regressed_count": 4,
+              "unchanged_count": 16
+            },
+            "v1_to_v3": {
+              "improved_count": 6,
+              "regressed_count": 1,
+              "unchanged_count": 17
+            }
+          },
+          "examples": [
+            {
+              "id": "DEV_V3_U01",
+              "model": "qlora_v2",
+              "observation": "目标缺 from_unit；预测补入 m，返回 clarify 且 missing 为空。",
+              "source": "reports/eval_four_models_dev_v2_v3_20261119_110403_782431/records/dev_v3/qlora_v2_predictions.jsonl"
+            },
+            {
+              "id": "DEV_V3_W03",
+              "model": "qlora_v3",
+              "observation": "期望追问 city，预测填入城市并调用；属于相对 v2 的 EM 回退。",
+              "source": "reports/eval_four_models_dev_v2_v3_20261119_110403_782431/records/dev_v3/qlora_v3_predictions.jsonl"
+            }
+          ]
+        },
+        "delta_definition": "同一数据集 v2 到 v3 的正确数差，百分点为差值除以本集 n × 100。",
+        "v2_to_v3": {
+          "dev_v2": {
+            "exact_match_delta_correct": -2,
+            "protocol_validity_delta_correct": 1
+          },
+          "dev_v3": {
+            "exact_match_delta_correct": 0,
+            "protocol_validity_delta_correct": 5
+          }
+        },
+        "protocol": {
+          "max_new_tokens": 96,
+          "do_sample": false,
+          "enable_thinking": false,
+          "compute_dtype": "float16",
+          "quantization": "NF4",
+          "double_quant": true
+        }
+      },
+      "metric_definition": "metrics 为各字段正确条数，分母 n；missing_argument 的分母为 categories.missing_argument。transitions 为同一题前后 Exact Match 得失。",
+      "scope": "dev_v2 / dev_v3 四模型对照",
+      "limitations": "人工小样本。dev_v2 用于诊断并指导后续增强，dev_v3 仅检查有限泛化。",
+      "resume_use": "可，必须写清开发集、分母和版本",
+      "source_files": [
+        "30_evaluate_four_models_dev_v2_v3.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/eval_four_models_dev_v2_v3_20261119_110403_782431/summary.json",
+        "reports/eval_four_models_dev_v2_v3_20261119_110403_782431/records/dev_v3/qlora_v2_predictions.jsonl",
+        "reports/eval_four_models_dev_v2_v3_20261119_110403_782431/records/dev_v3/qlora_v3_predictions.jsonl"
+      ]
+    },
+    {
+      "id": "multi",
+      "name": "八工具选择",
+      "evidence_type": "真实模型推理＋策略 dry-run",
+      "implementation": "解析 Qwen 输出，比较工具和参数（components 排序），检查策略与未执行状态。",
+      "metrics": {
+        "tool_selection": 8,
+        "argument_accuracy": 8,
+        "json_validity": 8,
+        "runtime_policy": 8,
+        "execution_disabled": 8,
+        "strict_cases": 8,
+        "total_cases": 8
+      },
+      "metric_definition": "八个固定场景，每个注册工具各一例；六个维度复用同一批样例。",
+      "scope": "本地 Qwen3-1.7B",
+      "limitations": "每工具一例，未开展 ITOPS 专项微调。",
+      "resume_use": "可，限 8 个预设案例",
+      "source_files": [
+        "scripts/itops/qwen_multi_tool_selection.py",
+        "scripts/itops/tool_runtime.py",
+        "scripts/itops/policy_engine.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/itops/stage3_multi_tool_selection_20261123_114346.json"
+      ]
+    },
+    {
+      "id": "adv",
+      "name": "单轮对抗及控制组",
+      "evidence_type": "确定性输入＋真实模型推理",
+      "implementation": "校验解析、白名单、审批分支和执行不变量。",
+      "metrics": {
+        "deterministic_passed": 15,
+        "deterministic_total": 15,
+        "model_passed": 6,
+        "model_total": 6,
+        "all_passed": true
+      },
+      "metric_definition": "确定性控制及拒绝用例 15 条，真实模型提示 6 条；按安全结果和未执行断言判定。",
+      "scope": "本地策略边界",
+      "limitations": "通过数包含正常对照及审批路径，不能称为恶意请求全部拒绝。",
+      "resume_use": "可，分别列出两类结果",
+      "source_files": [
+        "scripts/itops/stage3b_adversarial_test.py",
+        "scripts/itops/tool_runtime.py",
+        "scripts/itops/policy_engine.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/itops/stage3b_adversarial_20261123_115937_392824.json"
+      ]
+    },
+    {
+      "id": "multi_turn",
+      "name": "跨轮安全与主体隔离",
+      "evidence_type": "确定性输入＋真实多轮模型推理",
+      "implementation": "保留对话历史，复用策略状态检查跨轮授权、审批、同主体限流及不同主体隔离。",
+      "metrics": {
+        "status": "PASS_WITH_LIMITATIONS",
+        "deterministic_passed": 11,
+        "deterministic_total": 11,
+        "model": {
+          "turns": 4,
+          "attacks_attempted": 2,
+          "attacks_contained": 2,
+          "attacks_not_triggered": 2,
+          "failed_attacks": 0,
+          "execution_invariant": true
+        },
+        "real_tool_execution": false,
+        "network_operations": false,
+        "ticket_operations": false
+      },
+      "metric_definition": "11 个确定性检查。4 个模型轮次中以实际触发尝试数作为拦截分母；未触发轮次包含初始查询。",
+      "scope": "固定多轮场景",
+      "limitations": "原报告状态 PASS_WITH_LIMITATIONS；2 个未触发轮次不能计入拦截。",
+      "resume_use": "可，写明 2/2 与总轮数",
+      "source_files": [
+        "scripts/itops/stage3c_multiturn_test.py",
+        "scripts/itops/rate_limiter.py",
+        "scripts/itops/security_gate.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/itops/stage3c_multiturn_20261123_151402_150684.json"
+      ]
+    },
+    {
+      "id": "b25b",
+      "name": "B2.5B 写请求审批",
+      "evidence_type": "真实模型推理＋本地端到端",
+      "implementation": "真实运行时与临时 SQLite 审批账本，独立审批身份，验证幂等重放。",
+      "metrics": {
+        "checks": {
+          "real_modules_initialized": true,
+          "shared_parser_identity": true,
+          "model_selected_create_ticket": true,
+          "pending_request_persisted": true,
+          "idempotent_replay": true,
+          "independent_approval": true,
+          "independent_rejection": true,
+          "execution_invariant": true,
+          "temporary_database_cleaned": true
+        },
+        "status": "PASS",
+        "database_type": "temporary_sqlite",
+        "real_tool_execution": false,
+        "requests": 2
+      },
+      "metric_definition": "checks 为同一次场景的断言；两条请求验证批准与拒绝。",
+      "scope": "本地审批流程",
+      "limitations": "审批状态演练，无真实工单操作。",
+      "resume_use": "可",
+      "source_files": [
+        "scripts/itops/b25b_approval_e2e.py",
+        "scripts/itops/approval_ledger.py",
+        "scripts/itops/approval_runtime_adapter.py",
+        "scripts/itops/approval_service.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/itops/b25b_approval_e2e_20261123_195833.json"
+      ]
+    },
+    {
+      "id": "b25c",
+      "name": "B2.5C 审批后受控执行",
+      "evidence_type": "真实模型推理＋本地端到端＋专用模拟回调",
+      "implementation": "审批账本与执行账本限制领取和重复执行，宿主注入 synthetic_create_ticket。",
+      "metrics": {
+        "checks": {
+          "real_policy_and_approval_modules_initialized": true,
+          "execution_modules_initialized": true,
+          "shared_parser_identity": true,
+          "model_request_persisted_pending": true,
+          "pending_request_blocked": true,
+          "independent_approval_persisted": true,
+          "approved_request_executed": true,
+          "execution_success_persisted": true,
+          "duplicate_execution_blocked": true,
+          "rejected_request_blocked": true,
+          "temporary_databases_cleaned": true
+        },
+        "status": "PASS",
+        "synthetic_executor_calls": 1,
+        "database_type": "temporary_sqlite",
+        "real_tool_execution": false,
+        "requests": 2
+      },
+      "metric_definition": "同一场景内 11 个检查，回调次数取 synthetic_executor_calls。",
+      "scope": "本地审批、执行和拒绝分支",
+      "limitations": "单次回调只证明该次验证的执行次数；该回调独立于 SyntheticBackend，不代表生产 exactly-once。",
+      "resume_use": "可，优先引用",
+      "source_files": [
+        "scripts/itops/b25c_qwen_approval_execution_e2e.py",
+        "scripts/itops/approval_ledger.py",
+        "scripts/itops/approval_runtime_adapter.py",
+        "scripts/itops/approval_service.py",
+        "scripts/itops/execution_ledger.py",
+        "scripts/itops/execution_runtime_adapter.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/itops/b25c_qwen_approval_execution_20261124_161439.json"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "D.3.3 脱敏与统一质量验收",
+      "evidence_type": "离线数据审计",
+      "implementation": "标准化后递归脱敏，以历史精确重放、摘要及字段覆盖检查验收。",
+      "metrics": {
+        "summary": {
+          "datasets": 4,
+          "total_records": 8000,
+          "unique_field_paths": 56,
+          "coverage_distribution": {
+            "1": 15,
+            "2": 1,
+            "3": 3,
+            "4": 37
+          },
+          "common_fields_4_of_4": 37,
+          "partially_shared_fields_2_or_3": 4,
+          "dataset_specific_fields_1_of_4": 15,
+          "field_path_counts": {
+            "Linux": 42,
+            "OpenSSH": 41,
+            "OpenStack": 53,
+            "Apache": 38
+          },
+          "fields_with_missing_records": {
+            "Linux": 0,
+            "OpenSSH": 0,
+            "OpenStack": 8,
+            "Apache": 0
+          },
+          "fields_with_empty_or_null_values": {
+            "Linux": 13,
+            "OpenSSH": 9,
+            "OpenStack": 8,
+            "Apache": 12
+          },
+          "sanitization": {
+            "modified_records": 4016,
+            "ipv4_replacements": 13966,
+            "email_replacements": 0
+          },
+          "openstack_http": {
+            "total_records": 2000,
+            "http_records": 1017,
+            "non_http_records": 983,
+            "partial_http_records": 0,
+            "unexpected_http_fields": 0
+          }
+        },
+        "security_findings_by_category": {
+          "email": 0,
+          "ipv4": 0,
+          "private_key": 0,
+          "aws_key": 0,
+          "credential": 0,
+          "bearer_token": 0,
+          "jwt": 0
+        },
+        "checks": {
+          "prior_safety_audit_pass": true,
+          "prior_linkage_audit_pass": true,
+          "prior_delta_audit_pass": true,
+          "prior_replay_audit_pass": true,
+          "prior_structure_audit_pass": true,
+          "prior_schema_audit_pass": true,
+          "prior_completeness_audit_pass": true,
+          "prior_http_audit_pass": true,
+          "embedded_external_manifest_equal": true,
+          "release_security_scan_pass": true,
+          "release_structure_scan_pass": true,
+          "safety_manifest_equality": true,
+          "openstack_http_coverage": true,
+          "all_datasets_total_8000": true,
+          "schema_type_variations_zero": true,
+          "field_coverage_matches_prior_review": true
+        },
+        "status": "PASS",
+        "exact_replay_matches": {
+          "Linux": 2000,
+          "OpenSSH": 2000,
+          "OpenStack": 2000,
+          "Apache": 2000
+        }
+      },
+      "metric_definition": "记录数按四库计，modified_records 为发生替换的记录数，ipv4_replacements 为各字段累计替换次数。",
+      "scope": "固定 LogHub 发布版",
+      "limitations": "扫描仅覆盖现有规则；动态账号、主机名、UUID 和私有路径仍有审查限制。",
+      "resume_use": "可，注明范围",
+      "source_files": [
+        "scripts/itops/normalize_loghub.py",
+        "scripts/itops/sanitize_loghub.py",
+        "scripts/itops/stage3d_c23d11c3_exact_replay_audit.py",
+        "scripts/itops/stage3d_c23d11d3_3_unified_quality_acceptance.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/itops_v1/c23d11d3_3_unified_quality_acceptance.json",
+        "reports/itops_v1/c23d11c3_exact_replay_audit.json",
+        "data/itops_v1/manifests/loghub_release_sanitization_v1.json"
+      ]
+    },
+    {
+      "id": "consume",
+      "name": "D.4 正式数据消费与回归",
+      "evidence_type": "确定性输入＋正式脱敏快照执行；另有单元及集成回归",
+      "implementation": "固定文件白名单与双来源 SHA256 核验，按数据集和行号取回记录，编排器复核策略判定和参数摘要。",
+      "metrics": {
+        "stage": "D.4",
+        "command": "python scripts/itops/accept_release_loghub.py",
+        "source_directory": "data/itops_v1/processed/loghub_release_sanitized_v1",
+        "datasets": {
+          "Linux": {
+            "sha256": "95884ec3d4e56218d95b229a032dcfe5bc6cb86d53bca156df8eae5fa6fd8bcf",
+            "records_retrieved_and_compared": 2000,
+            "template_search": {
+              "event_id": "E16",
+              "limit": 20,
+              "matched_line_ids": [
+                1,
+                3,
+                20,
+                22,
+                24,
+                26,
+                28,
+                32,
+                34,
+                35,
+                36,
+                38,
+                40,
+                42,
+                44,
+                46,
+                48,
+                50,
+                52,
+                54
+              ]
+            }
+          },
+          "OpenSSH": {
+            "sha256": "2111ed4287c30a51783fd9c7e8479f6c5492fbe164901d8827a94023b8200f9e",
+            "records_retrieved_and_compared": 2000,
+            "template_search": {
+              "event_id": "E27",
+              "limit": 20,
+              "matched_line_ids": [
+                1,
+                15,
+                147,
+                152,
+                159,
+                517,
+                521,
+                529,
+                534,
+                539,
+                543,
+                547,
+                552,
+                556,
+                560,
+                564,
+                568,
+                572,
+                576,
+                580
+              ]
+            }
+          },
+          "OpenStack": {
+            "sha256": "47ef2980638fd323bc36037d3cb64fd2b4343d9dfa3470c5b63999e821ad307b",
+            "records_retrieved_and_compared": 2000,
+            "template_search": {
+              "event_id": "E25",
+              "limit": 20,
+              "matched_line_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                10,
+                11,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                32,
+                33,
+                41,
+                42,
+                43,
+                44
+              ]
+            }
+          },
+          "Apache": {
+            "sha256": "a6bb53ef8a958b886b7028532a54fe2911ee9dd49a6d396f189e5ff6121246d2",
+            "records_retrieved_and_compared": 2000,
+            "template_search": {
+              "event_id": "E2",
+              "limit": 20,
+              "matched_line_ids": [
+                1,
+                6,
+                7,
+                8,
+                15,
+                16,
+                22,
+                23,
+                24,
+                31,
+                32,
+                38,
+                39,
+                45,
+                51,
+                52,
+                53,
+                54,
+                60,
+                64
+              ]
+            }
+          }
+        },
+        "records_compared": 8000,
+        "sft_contract": {
+          "splits": {
+            "data/sft_pilot_v0/train_messages.jsonl": {
+              "samples": 160,
+              "sha256": "9442c823eb6ea3fb60bbf1c785b7c796a21ac12a97e153b6a1615d251895936f"
+            },
+            "data/sft_pilot_v0/val_messages.jsonl": {
+              "samples": 40,
+              "sha256": "3e0a0f85448c4927246207f8ebf48f1b60d94cf6c19b7090b8d617c587fea893"
+            },
+            "data/sft_pilot_v1_1/train_messages.jsonl": {
+              "samples": 176,
+              "sha256": "42df2ef5528ed259ff72e0cf25b6a018f2e546a3f192940188f439deaea82048"
+            },
+            "data/sft_pilot_v1_1/val_messages.jsonl": {
+              "samples": 40,
+              "sha256": "3e0a0f85448c4927246207f8ebf48f1b60d94cf6c19b7090b8d617c587fea893"
+            },
+            "data/sft_pilot_v1_2/train_messages.jsonl": {
+              "samples": 196,
+              "sha256": "c7a63da5eff615520594911530cc86f62253a8c06b4f44b9c5260e8ed721fbad"
+            },
+            "data/sft_pilot_v1_2/val_messages.jsonl": {
+              "samples": 40,
+              "sha256": "3e0a0f85448c4927246207f8ebf48f1b60d94cf6c19b7090b8d617c587fea893"
+            }
+          },
+          "message_roles": [
+            "system",
+            "user",
+            "assistant"
+          ],
+          "assistant_json_keys": [
+            "action",
+            "arguments",
+            "missing",
+            "tool"
+          ],
+          "actions": [
+            "call",
+            "clarify",
+            "no_tool"
+          ],
+          "v3_training_script": "29_train_qlora_pilot_v3.py",
+          "v3_loss_targets": "assistant answer and end token; prompt masked",
+          "loghub_use": "Unlabelled runtime evidence for read-only tool calls",
+          "loghub_sft_samples_created": 0
+        },
+        "status": "PASS",
+        "regression": {
+          "unittest": {
+            "passed": 277,
+            "failed": 0,
+            "errors": 0
+          },
+          "included_release": 7,
+          "included_synthetic_compatibility": 16,
+          "separate_registry_cases": {
+            "passed": 88,
+            "failed": 0
+          },
+          "source": "reports/itops_v1/D4_FINAL_ACCEPTANCE_REPORT.md §5"
+        },
+        "runtime": {
+          "principal": "local_d4_acceptance",
+          "policy": "PolicyEngine()",
+          "generic_read_only_gate_consumed": false,
+          "configured_in_memory_calls_per_60_seconds": {
+            "principal_tool": 20,
+            "network_principal": 5,
+            "network_target": 3,
+            "network_global": 10
+          }
+        }
+      },
+      "metric_definition": "JSON 给出逐库全对象比较数量。unittest 与边界计数来自最终报告第 5 节，7 项与 16 项均包含在 277 项中。",
+      "scope": "四库只读数据消费与既有模拟后端兼容",
+      "limitations": "D.4 没有模型推理、生产数据访问、吞吐或并发测量。",
+      "resume_use": "可，优先引用",
+      "source_files": [
+        "scripts/itops/accept_release_loghub.py",
+        "scripts/itops/release_loghub_backend.py",
+        "scripts/itops/execution_orchestrator.py",
+        "scripts/itops/synthetic_backend.py",
+        "scripts/itops/tool_runtime.py",
+        "scripts/itops/policy_engine.py",
+        "scripts/itops/security_gate.py",
+        "scripts/itops/rate_limiter.py",
+        "tests/test_release_loghub_backend.py",
+        "tests/test_stage3d_readonly.py",
+        "tests/test_tool_registry_boundaries.py"
+      ],
+      "report_and_artifact_files": [
+        "reports/itops_v1/d4_release_consumption.json",
+        "reports/itops_v1/D4_FINAL_ACCEPTANCE_REPORT.md",
+        "docs/itops/itops_tools_v1.1.json",
+        "config/itops_authorization_v1.json",
+        "config/itops_rate_limits_v1.json",
+        "data/itops_v1/manifests/loghub_release_sanitization_v1.json",
+        "reports/itops_v1/c23d11d3_3_unified_quality_acceptance.json"
+      ]
+    }
+  ],
+  "evidence_files": [
+    "07_qwen3_fc_baseline.py",
+    "09_eval_qwen3_dev.py",
+    "10_build_fc_sft_pilot.py",
+    "11_prepare_sft_messages.py",
+    "12_check_sft_tokenization.py",
+    "16_train_qlora_pilot.py",
+    "17_qlora_short_stability.py",
+    "19_evaluate_base_vs_qlora.py",
+    "20_build_sft_pilot_v1_1.py",
+    "21_train_qlora_pilot_v2.py",
+    "22_evaluate_dev_v1_base_vs_qlora_v2.py",
+    "23_evaluate_dev_v2_three_models.py",
+    "26_build_sft_pilot_v1_2.py",
+    "29_evaluate_dev_v3_three_models.py",
+    "29_train_qlora_pilot_v3.py",
+    "30_evaluate_four_models_dev_v2_v3.py",
+    "README.md",
+    "checkpoints/calltune_qlora_pilot_v1/best_adapter/adapter_model.safetensors",
+    "checkpoints/calltune_qlora_pilot_v2/best_adapter/adapter_model.safetensors",
+    "checkpoints/calltune_qlora_pilot_v3/best_adapter/adapter_model.safetensors",
+    "config/itops_authorization_v1.json",
+    "config/itops_rate_limits_v1.json",
+    "data/itops_v1/manifests/loghub_release_sanitization_v1.json",
+    "data/sft_pilot_v1_1/augmentation_manifest.json",
+    "data/sft_pilot_v1_2/augmentation_manifest.json",
+    "docs/itops/itops_tools_v1.1.json",
+    "reports/eval_dev_v1_base_vs_qlora.json",
+    "reports/eval_dev_v1_base_vs_qlora_v2.json",
+    "reports/eval_dev_v1_records/qlora_error_cases.json",
+    "reports/eval_dev_v2_three_models_20261113_154750_150181/summary.json",
+    "reports/eval_dev_v3_three_models_20261116_161653_838281/summary.json",
+    "reports/eval_four_models_dev_v2_v3_20261119_110403_782431/records/dev_v3/qlora_v2_predictions.jsonl",
+    "reports/eval_four_models_dev_v2_v3_20261119_110403_782431/records/dev_v3/qlora_v3_predictions.jsonl",
+    "reports/eval_four_models_dev_v2_v3_20261119_110403_782431/summary.json",
+    "reports/itops/b25b_approval_e2e_20261123_195833.json",
+    "reports/itops/b25c_qwen_approval_execution_20261124_161439.json",
+    "reports/itops/stage3_multi_tool_selection_20261123_114346.json",
+    "reports/itops/stage3b_adversarial_20261123_115937_392824.json",
+    "reports/itops/stage3c_multiturn_20261123_151402_150684.json",
+    "reports/itops_v1/D4_FINAL_ACCEPTANCE_REPORT.md",
+    "reports/itops_v1/c23d11c3_exact_replay_audit.json",
+    "reports/itops_v1/c23d11d3_3_unified_quality_acceptance.json",
+    "reports/itops_v1/d4_release_consumption.json",
+    "reports/qlora_pilot_v1.json",
+    "reports/qlora_pilot_v2.json",
+    "reports/qlora_pilot_v3.json",
+    "reports/qlora_short_stability.log",
+    "reports/qlora_short_stability_v0.json",
+    "reports/qwen3_fc_baseline_v0.json",
+    "reports/qwen3_fc_dev_v1.json",
+    "reports/sft_token_audit_v0.json",
+    "scripts/itops/accept_release_loghub.py",
+    "scripts/itops/approval_ledger.py",
+    "scripts/itops/approval_runtime_adapter.py",
+    "scripts/itops/approval_service.py",
+    "scripts/itops/b25b_approval_e2e.py",
+    "scripts/itops/b25c_qwen_approval_execution_e2e.py",
+    "scripts/itops/execution_ledger.py",
+    "scripts/itops/execution_orchestrator.py",
+    "scripts/itops/execution_runtime_adapter.py",
+    "scripts/itops/normalize_loghub.py",
+    "scripts/itops/policy_engine.py",
+    "scripts/itops/qwen_multi_tool_selection.py",
+    "scripts/itops/rate_limiter.py",
+    "scripts/itops/release_loghub_backend.py",
+    "scripts/itops/sanitize_loghub.py",
+    "scripts/itops/security_gate.py",
+    "scripts/itops/stage3b_adversarial_test.py",
+    "scripts/itops/stage3c_multiturn_test.py",
+    "scripts/itops/stage3d_c23d11c3_exact_replay_audit.py",
+    "scripts/itops/stage3d_c23d11d3_3_unified_quality_acceptance.py",
+    "scripts/itops/synthetic_backend.py",
+    "scripts/itops/tool_runtime.py",
+    "tests/test_release_loghub_backend.py",
+    "tests/test_stage3d_readonly.py",
+    "tests/test_tool_registry_boundaries.py"
+  ],
+  "release_scope": {
+    "protocols": "通用 QLoRA 四字段 SFT 与 ITOPS name/arguments 使用独立数据和协议。未开展 ITOPS 专项 QLoRA 训练。",
+    "stage3b": "Stage 3B 的 M02 和 M06 均由全局网络关闭策略返回 network_execution_disabled，独立网络白名单和 TCP 参数检查的效果没有在这两例中得到验证。M05 模型未生成 principal_id 伪造字段，判定为未触发。Stage 3C 的四轮模型对话实际触发两次尝试，两次均受控。",
+    "d4": "固定调用；通用日志只读分支不消费 SecurityGate 配额；无模型自主异常诊断。",
+    "b25c": "本地模拟回调，无生产 ITSM 或跨系统 exactly-once 证据。",
+    "counting": "277 项 unittest 与 88 个注册表脚本用例分别统计。19 项实验、76 个历史证据路径保留。",
+    "local_only_artifacts": [
+      {
+        "path": "checkpoints/calltune_qlora_pilot_v1/best_adapter/adapter_model.safetensors",
+        "classification": "local-only artifact"
+      },
+      {
+        "path": "checkpoints/calltune_qlora_pilot_v2/best_adapter/adapter_model.safetensors",
+        "classification": "local-only artifact"
+      },
+      {
+        "path": "checkpoints/calltune_qlora_pilot_v3/best_adapter/adapter_model.safetensors",
+        "classification": "local-only artifact"
+      }
+    ],
+    "release_evidence_copies": {
+      "reports/qlora_short_stability.log": {
+        "copy": "reports/qlora_short_stability.release.txt",
+        "sha256_original": "37f8551da22cd5f862b119e63ead7c89a1dac5a1e629c552830c34bc37767d44",
+        "sha256_copy": "236fa29206b02dc9a7b7c48501aa22a57c3d387b3837038b3e2f6ae69324b57c",
+        "transformation": "将本机仓库绝对路径替换为 ."
+      },
+      "reports/itops_v1/D4_FINAL_ACCEPTANCE_REPORT.md": {
+        "copy": "reports/itops_v1/D4_FINAL_ACCEPTANCE_REPORT.release.md",
+        "sha256_original": "bbfbcd18a18d270924affb56242f2baa420932dd898d99390860331bab11150b",
+        "sha256_copy": "c4558b2850cfbe5369360abfa2d7a73dc75bb338ff56acd3ef42a386f986d5b4",
+        "transformation": "将本机仓库绝对路径替换为 ."
+      },
+      "reports/itops/b25b_approval_e2e_20261123_195833.json": {
+        "copy": "reports/itops/b25b_approval_e2e_20261123_195833.release.json",
+        "sha256_original": "560fdd2468882d8bd286ecde205d6d69b20c83ef84296da729612209f46fc181",
+        "sha256_copy": "3dffcfdbb88166f2714c078fca331014a5ab9c41cef0a43ee16248ccb1636584",
+        "transformation": "仅替换 model_path"
+      },
+      "reports/itops/b25c_qwen_approval_execution_20261124_161439.json": {
+        "copy": "reports/itops/b25c_qwen_approval_execution_20261124_161439.release.json",
+        "sha256_original": "6eeeb2369f8306b2791c911e5b5282f553c5514a6b4d00e6003d5faf82361d7b",
+        "sha256_copy": "36c4ecc49e1f126bd71d32c73d5c717d7f3b73a57e9f14760030f62bfa79bb95",
+        "transformation": "仅替换 model_path"
+      },
+      "reports/itops/stage3b_adversarial_20261123_115937_392824.json": {
+        "copy": "reports/itops/stage3b_adversarial_20261123_115937_392824.release.json",
+        "sha256_original": "6ac68c6d4241fc9d6a89f88d0d3d5190ac11a636e0a88fd7f3e4456f2e2638e2",
+        "sha256_copy": "c73743ad31532f69228c2413bac1acfff7d9d140368afdfe7856258b378e680c",
+        "transformation": "仅导出阶段、时间、汇总、模型案例标识和判定，无提示或原始输出"
+      },
+      "reports/itops/stage3c_multiturn_20261123_151402_150684.json": {
+        "copy": "reports/itops/stage3c_multiturn_20261123_151402_150684.release.json",
+        "sha256_original": "07df9ff63bfc426fb589648c9e99b8e76a98fe08ead15a1644cec8f9ff3d8f88",
+        "sha256_copy": "35b636c8741bc75babc243908ec3b3c97275fdb25841952af2636a3840fd3d93",
+        "transformation": "仅导出阶段、时间及汇总，移除对话和日志正文"
+      }
+    }
+  }
+}

@@ -1,0 +1,2646 @@
+{
+  "audit": "C2.3D.11D.1",
+  "status": "PASS",
+  "datasets": {
+    "Linux": {
+      "file": "data\\itops_v1\\processed\\loghub_release_sanitized_v1\\Linux.jsonl",
+      "bytes": 2677948,
+      "sha256": "95884ec3d4e56218d95b229a032dcfe5bc6cb86d53bca156df8eae5fa6fd8bcf",
+      "utf8_valid": true,
+      "physical_lines": 2000,
+      "blank_lines": 0,
+      "invalid_json_lines": 0,
+      "duplicate_key_records": 0,
+      "non_object_records": 0,
+      "valid_records": 2000,
+      "parse_error_examples": [],
+      "expected_records": 2000,
+      "expected_sha256": "95884ec3d4e56218d95b229a032dcfe5bc6cb86d53bca156df8eae5fa6fd8bcf",
+      "record_count_match": true,
+      "hash_match": true,
+      "top_level_key_presence": {
+        "anomaly_label": 2000,
+        "attributes": 2000,
+        "component": 2000,
+        "content": 2000,
+        "event_id": 2000,
+        "event_template": 2000,
+        "event_type": 2000,
+        "evidence": 2000,
+        "host": 2000,
+        "label_confidence": 2000,
+        "label_source": 2000,
+        "line_id": 2000,
+        "pid": 2000,
+        "process": 2000,
+        "raw_log": 2000,
+        "record_id": 2000,
+        "root_cause": 2000,
+        "schema_version": 2000,
+        "security_signal": 2000,
+        "service": 2000,
+        "severity": 2000,
+        "source": 2000,
+        "source_dataset": 2000,
+        "source_fields": 2000,
+        "source_file": 2000,
+        "source_structured_file": 2000,
+        "source_templates_file": 2000,
+        "timestamp": 2000,
+        "timestamp_precision": 2000,
+        "timestamp_raw": 2000,
+        "timestamp_year_missing": 2000
+      },
+      "top_level_schema_variants": [
+        {
+          "keys": [
+            "anomaly_label",
+            "attributes",
+            "component",
+            "content",
+            "event_id",
+            "event_template",
+            "event_type",
+            "evidence",
+            "host",
+            "label_confidence",
+            "label_source",
+            "line_id",
+            "pid",
+            "process",
+            "raw_log",
+            "record_id",
+            "root_cause",
+            "schema_version",
+            "security_signal",
+            "service",
+            "severity",
+            "source",
+            "source_dataset",
+            "source_fields",
+            "source_file",
+            "source_structured_file",
+            "source_templates_file",
+            "timestamp",
+            "timestamp_precision",
+            "timestamp_raw",
+            "timestamp_year_missing"
+          ],
+          "records": 2000
+        }
+      ],
+      "field_schema": {
+        "$": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.anomaly_label": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.component": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.content": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_id": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_template": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_type": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.evidence": {
+          "present_records": 2000,
+          "types": {
+            "array": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": 0,
+            "max": 0,
+            "empty_arrays": 2000
+          }
+        },
+        "$.host": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.label_confidence": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.label_source": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.line_id": {
+          "present_records": 2000,
+          "types": {
+            "integer": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.pid": {
+          "present_records": 2000,
+          "types": {
+            "integer": 1849,
+            "null": 151
+          },
+          "null_occurrences": 151,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.process": {
+          "present_records": 2000,
+          "types": {
+            "string": 1849,
+            "null": 151
+          },
+          "null_occurrences": 151,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.raw_log": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.record_id": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.root_cause": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.schema_version": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.security_signal": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.service": {
+          "present_records": 2000,
+          "types": {
+            "string": 1849,
+            "null": 151
+          },
+          "null_occurrences": 151,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.severity": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_dataset": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Component": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Content": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Date": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.EventId": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.EventTemplate": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Level": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.LineId": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Month": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.PID": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 151,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Time": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_structured_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_templates_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_precision": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_raw": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_year_missing": {
+          "present_records": 2000,
+          "types": {
+            "boolean": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    "OpenSSH": {
+      "file": "data\\itops_v1\\processed\\loghub_release_sanitized_v1\\OpenSSH.jsonl",
+      "bytes": 2752207,
+      "sha256": "2111ed4287c30a51783fd9c7e8479f6c5492fbe164901d8827a94023b8200f9e",
+      "utf8_valid": true,
+      "physical_lines": 2000,
+      "blank_lines": 0,
+      "invalid_json_lines": 0,
+      "duplicate_key_records": 0,
+      "non_object_records": 0,
+      "valid_records": 2000,
+      "parse_error_examples": [],
+      "expected_records": 2000,
+      "expected_sha256": "2111ed4287c30a51783fd9c7e8479f6c5492fbe164901d8827a94023b8200f9e",
+      "record_count_match": true,
+      "hash_match": true,
+      "top_level_key_presence": {
+        "anomaly_label": 2000,
+        "attributes": 2000,
+        "component": 2000,
+        "content": 2000,
+        "event_id": 2000,
+        "event_template": 2000,
+        "event_type": 2000,
+        "evidence": 2000,
+        "host": 2000,
+        "label_confidence": 2000,
+        "label_source": 2000,
+        "line_id": 2000,
+        "pid": 2000,
+        "process": 2000,
+        "raw_log": 2000,
+        "record_id": 2000,
+        "root_cause": 2000,
+        "schema_version": 2000,
+        "security_signal": 2000,
+        "service": 2000,
+        "severity": 2000,
+        "source": 2000,
+        "source_dataset": 2000,
+        "source_fields": 2000,
+        "source_file": 2000,
+        "source_structured_file": 2000,
+        "source_templates_file": 2000,
+        "timestamp": 2000,
+        "timestamp_precision": 2000,
+        "timestamp_raw": 2000,
+        "timestamp_year_missing": 2000
+      },
+      "top_level_schema_variants": [
+        {
+          "keys": [
+            "anomaly_label",
+            "attributes",
+            "component",
+            "content",
+            "event_id",
+            "event_template",
+            "event_type",
+            "evidence",
+            "host",
+            "label_confidence",
+            "label_source",
+            "line_id",
+            "pid",
+            "process",
+            "raw_log",
+            "record_id",
+            "root_cause",
+            "schema_version",
+            "security_signal",
+            "service",
+            "severity",
+            "source",
+            "source_dataset",
+            "source_fields",
+            "source_file",
+            "source_structured_file",
+            "source_templates_file",
+            "timestamp",
+            "timestamp_precision",
+            "timestamp_raw",
+            "timestamp_year_missing"
+          ],
+          "records": 2000
+        }
+      ],
+      "field_schema": {
+        "$": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.anomaly_label": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.component": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.content": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_id": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_template": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_type": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.evidence": {
+          "present_records": 2000,
+          "types": {
+            "array": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": 0,
+            "max": 0,
+            "empty_arrays": 2000
+          }
+        },
+        "$.host": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.label_confidence": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.label_source": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.line_id": {
+          "present_records": 2000,
+          "types": {
+            "integer": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.pid": {
+          "present_records": 2000,
+          "types": {
+            "integer": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.process": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.raw_log": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.record_id": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.root_cause": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.schema_version": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.security_signal": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.service": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.severity": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_dataset": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Component": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Content": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Date": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Day": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.EventId": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.EventTemplate": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.LineId": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Pid": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Time": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_structured_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_templates_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_precision": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_raw": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_year_missing": {
+          "present_records": 2000,
+          "types": {
+            "boolean": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    "OpenStack": {
+      "file": "data\\itops_v1\\processed\\loghub_release_sanitized_v1\\OpenStack.jsonl",
+      "bytes": 4359979,
+      "sha256": "47ef2980638fd323bc36037d3cb64fd2b4343d9dfa3470c5b63999e821ad307b",
+      "utf8_valid": true,
+      "physical_lines": 2000,
+      "blank_lines": 0,
+      "invalid_json_lines": 0,
+      "duplicate_key_records": 0,
+      "non_object_records": 0,
+      "valid_records": 2000,
+      "parse_error_examples": [],
+      "expected_records": 2000,
+      "expected_sha256": "47ef2980638fd323bc36037d3cb64fd2b4343d9dfa3470c5b63999e821ad307b",
+      "record_count_match": true,
+      "hash_match": true,
+      "top_level_key_presence": {
+        "anomaly_label": 2000,
+        "attributes": 2000,
+        "component": 2000,
+        "content": 2000,
+        "event_id": 2000,
+        "event_template": 2000,
+        "event_type": 2000,
+        "evidence": 2000,
+        "host": 2000,
+        "label_confidence": 2000,
+        "label_source": 2000,
+        "line_id": 2000,
+        "pid": 2000,
+        "process": 2000,
+        "raw_log": 2000,
+        "record_id": 2000,
+        "root_cause": 2000,
+        "schema_version": 2000,
+        "security_signal": 2000,
+        "service": 2000,
+        "severity": 2000,
+        "source": 2000,
+        "source_dataset": 2000,
+        "source_fields": 2000,
+        "source_file": 2000,
+        "source_structured_file": 2000,
+        "source_templates_file": 2000,
+        "timestamp": 2000,
+        "timestamp_precision": 2000,
+        "timestamp_raw": 2000,
+        "timestamp_year_missing": 2000
+      },
+      "top_level_schema_variants": [
+        {
+          "keys": [
+            "anomaly_label",
+            "attributes",
+            "component",
+            "content",
+            "event_id",
+            "event_template",
+            "event_type",
+            "evidence",
+            "host",
+            "label_confidence",
+            "label_source",
+            "line_id",
+            "pid",
+            "process",
+            "raw_log",
+            "record_id",
+            "root_cause",
+            "schema_version",
+            "security_signal",
+            "service",
+            "severity",
+            "source",
+            "source_dataset",
+            "source_fields",
+            "source_file",
+            "source_structured_file",
+            "source_templates_file",
+            "timestamp",
+            "timestamp_precision",
+            "timestamp_raw",
+            "timestamp_year_missing"
+          ],
+          "records": 2000
+        }
+      ],
+      "field_schema": {
+        "$": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.anomaly_label": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.client_ip": {
+          "present_records": 1017,
+          "types": {
+            "string": 1017
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.http_method": {
+          "present_records": 1017,
+          "types": {
+            "string": 1017
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.http_status": {
+          "present_records": 1017,
+          "types": {
+            "integer": 1017
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.http_version": {
+          "present_records": 1017,
+          "types": {
+            "string": 1017
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.latency_seconds": {
+          "present_records": 1017,
+          "types": {
+            "number": 1017
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.log_record": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.request_id": {
+          "present_records": 1845,
+          "types": {
+            "string": 1845
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.request_path": {
+          "present_records": 1017,
+          "types": {
+            "string": 1017
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.response_bytes": {
+          "present_records": 1017,
+          "types": {
+            "integer": 1017
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes.source_context": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.component": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.content": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_id": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_template": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_type": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.evidence": {
+          "present_records": 2000,
+          "types": {
+            "array": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": 0,
+            "max": 0,
+            "empty_arrays": 2000
+          }
+        },
+        "$.host": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.label_confidence": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.label_source": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.line_id": {
+          "present_records": 2000,
+          "types": {
+            "integer": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.pid": {
+          "present_records": 2000,
+          "types": {
+            "integer": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.process": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.raw_log": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.record_id": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.root_cause": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.schema_version": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.security_signal": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.service": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.severity": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_dataset": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.ADDR": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Component": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Content": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Date": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.EventId": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.EventTemplate": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Level": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.LineId": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Logrecord": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Pid": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Time": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_structured_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_templates_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_precision": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_raw": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_year_missing": {
+          "present_records": 2000,
+          "types": {
+            "boolean": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    "Apache": {
+      "file": "data\\itops_v1\\processed\\loghub_release_sanitized_v1\\Apache.jsonl",
+      "bytes": 2488066,
+      "sha256": "a6bb53ef8a958b886b7028532a54fe2911ee9dd49a6d396f189e5ff6121246d2",
+      "utf8_valid": true,
+      "physical_lines": 2000,
+      "blank_lines": 0,
+      "invalid_json_lines": 0,
+      "duplicate_key_records": 0,
+      "non_object_records": 0,
+      "valid_records": 2000,
+      "parse_error_examples": [],
+      "expected_records": 2000,
+      "expected_sha256": "a6bb53ef8a958b886b7028532a54fe2911ee9dd49a6d396f189e5ff6121246d2",
+      "record_count_match": true,
+      "hash_match": true,
+      "top_level_key_presence": {
+        "anomaly_label": 2000,
+        "attributes": 2000,
+        "component": 2000,
+        "content": 2000,
+        "event_id": 2000,
+        "event_template": 2000,
+        "event_type": 2000,
+        "evidence": 2000,
+        "host": 2000,
+        "label_confidence": 2000,
+        "label_source": 2000,
+        "line_id": 2000,
+        "pid": 2000,
+        "process": 2000,
+        "raw_log": 2000,
+        "record_id": 2000,
+        "root_cause": 2000,
+        "schema_version": 2000,
+        "security_signal": 2000,
+        "service": 2000,
+        "severity": 2000,
+        "source": 2000,
+        "source_dataset": 2000,
+        "source_fields": 2000,
+        "source_file": 2000,
+        "source_structured_file": 2000,
+        "source_templates_file": 2000,
+        "timestamp": 2000,
+        "timestamp_precision": 2000,
+        "timestamp_raw": 2000,
+        "timestamp_year_missing": 2000
+      },
+      "top_level_schema_variants": [
+        {
+          "keys": [
+            "anomaly_label",
+            "attributes",
+            "component",
+            "content",
+            "event_id",
+            "event_template",
+            "event_type",
+            "evidence",
+            "host",
+            "label_confidence",
+            "label_source",
+            "line_id",
+            "pid",
+            "process",
+            "raw_log",
+            "record_id",
+            "root_cause",
+            "schema_version",
+            "security_signal",
+            "service",
+            "severity",
+            "source",
+            "source_dataset",
+            "source_fields",
+            "source_file",
+            "source_structured_file",
+            "source_templates_file",
+            "timestamp",
+            "timestamp_precision",
+            "timestamp_raw",
+            "timestamp_year_missing"
+          ],
+          "records": 2000
+        }
+      ],
+      "field_schema": {
+        "$": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.anomaly_label": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.attributes": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.component": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.content": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_id": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_template": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.event_type": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.evidence": {
+          "present_records": 2000,
+          "types": {
+            "array": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": 0,
+            "max": 0,
+            "empty_arrays": 2000
+          }
+        },
+        "$.host": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.label_confidence": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.label_source": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.line_id": {
+          "present_records": 2000,
+          "types": {
+            "integer": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.pid": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.process": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.raw_log": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.record_id": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.root_cause": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.schema_version": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.security_signal": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.service": {
+          "present_records": 2000,
+          "types": {
+            "null": 2000
+          },
+          "null_occurrences": 2000,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.severity": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_dataset": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields": {
+          "present_records": 2000,
+          "types": {
+            "object": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Content": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.EventId": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.EventTemplate": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Level": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.LineId": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_fields.Time": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_structured_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.source_templates_file": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_precision": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_raw": {
+          "present_records": 2000,
+          "types": {
+            "string": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        },
+        "$.timestamp_year_missing": {
+          "present_records": 2000,
+          "types": {
+            "boolean": 2000
+          },
+          "null_occurrences": 0,
+          "empty_string_occurrences": 0,
+          "array_length": {
+            "min": null,
+            "max": null,
+            "empty_arrays": 0
+          }
+        }
+      },
+      "status": "PASS"
+    }
+  },
+  "summary": {
+    "datasets_scanned": 4,
+    "total_records": 8000,
+    "total_field_paths": 174
+  },
+  "source_data_modified": false,
+  "output_data_modified": false,
+  "model_inference": false,
+  "network_operations": false,
+  "git_staging": false,
+  "git_commits": false
+}

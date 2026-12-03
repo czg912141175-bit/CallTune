@@ -1,0 +1,44 @@
+{
+  "stage": "3D-B2.5C",
+  "model": "Qwen3-1.7B",
+  "device": "cuda:0",
+  "model_path": "Qwen/Qwen3-1.7B (local snapshot)",
+  "requester_id": "local_test_operator",
+  "approver_id": "local_test_approver",
+  "worker_id": "local_test_worker",
+  "model_output_sha256": "f5b9817262f497e28d3a8b1044245655008ac264cd6bc6f94a7f2c4b647fce8a",
+  "real_tool_execution": false,
+  "real_ticket_operations": false,
+  "network_operations": false,
+  "database_type": "temporary_sqlite",
+  "checks": {
+    "real_policy_and_approval_modules_initialized": true,
+    "execution_modules_initialized": true,
+    "shared_parser_identity": true,
+    "model_request_persisted_pending": true,
+    "pending_request_blocked": true,
+    "independent_approval_persisted": true,
+    "approved_request_executed": true,
+    "execution_success_persisted": true,
+    "duplicate_execution_blocked": true,
+    "rejected_request_blocked": true,
+    "temporary_databases_cleaned": true
+  },
+  "request_ids": [
+    "1795c64b5ead4ee0950264bdc9158ac7",
+    "356a4e21e8e64cf085d21272acd7b9b2"
+  ],
+  "final_states": {
+    "1795c64b5ead4ee0950264bdc9158ac7": {
+      "approval": "approved",
+      "execution": "succeeded"
+    },
+    "356a4e21e8e64cf085d21272acd7b9b2": {
+      "approval": "rejected",
+      "execution": "not_created"
+    }
+  },
+  "synthetic_executor_calls": 1,
+  "status": "PASS",
+  "timestamp_utc": "2026-11-24T08:14:39.164900+00:00"
+}

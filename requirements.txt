@@ -13,3 +13,6 @@ bitsandbytes==0.50.2
 datasets==5.2.0
 safetensors==0.8.0
 huggingface-hub==2.4.0
+
+# ITOPS tool registry validation
+jsonschema==4.26.0

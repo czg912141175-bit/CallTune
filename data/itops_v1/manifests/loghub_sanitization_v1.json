@@ -1,0 +1,88 @@
+{
+  "dataset_name": "CallTune ITOPS Dataset",
+  "sanitization_version": "1.0",
+  "sanitization_type": "recursive_email_and_ipv4_redaction",
+  "datasets": {
+    "Linux": {
+      "records": 2000,
+      "modified_records": 1236,
+      "replacement_counts": {
+        "ipv4": 3774,
+        "email": 5
+      },
+      "replacement_field_counts": {
+        "$.raw_log:ipv4": 1258,
+        "$.content:ipv4": 1258,
+        "$.source_fields.Content:ipv4": 1258,
+        "$.raw_log:email": 1,
+        "$.content:email": 1,
+        "$.event_template:email": 1,
+        "$.source_fields.Content:email": 1,
+        "$.source_fields.EventTemplate:email": 1
+      },
+      "input_sha256": "834154fc0b0dfb677407b731e199c4f77f6f48cd61095806b321462f30bd4d37",
+      "output_sha256": "d08fe1671d43479fe5bb5f9dc1297cbe90b072bc0cebf7f9627dbc08010034a6"
+    },
+    "OpenSSH": {
+      "records": 2000,
+      "modified_records": 1732,
+      "replacement_counts": {
+        "ipv4": 5196
+      },
+      "replacement_field_counts": {
+        "$.raw_log:ipv4": 1732,
+        "$.content:ipv4": 1732,
+        "$.source_fields.Content:ipv4": 1732
+      },
+      "input_sha256": "4e680e712dd5abbf1415964aa34b937936bd35fd019d58be139bc4dad3b31723",
+      "output_sha256": "d507597e994283e92828366524d9cd23f1f3f0f431986f28db7685785169c6ad"
+    },
+    "OpenStack": {
+      "records": 2000,
+      "modified_records": 1017,
+      "replacement_counts": {
+        "ipv4": 4900
+      },
+      "replacement_field_counts": {
+        "$.raw_log:ipv4": 1225,
+        "$.content:ipv4": 1225,
+        "$.attributes.client_ip:ipv4": 1225,
+        "$.source_fields.Content:ipv4": 1225
+      },
+      "input_sha256": "7b863822436c8e3c32fab63e21dd9c9bded66f2752d005980eb3e27ee644ee6c",
+      "output_sha256": "a1d4ab8b9432f50f3f598e770f8dc2eb40a87e3b5b2f80e72d3516a82d524c3b"
+    },
+    "Apache": {
+      "records": 2000,
+      "modified_records": 32,
+      "replacement_counts": {
+        "ipv4": 96
+      },
+      "replacement_field_counts": {
+        "$.raw_log:ipv4": 32,
+        "$.content:ipv4": 32,
+        "$.source_fields.Content:ipv4": 32
+      },
+      "input_sha256": "3b8dfbeb236be40a5285e9e6aa307bf488247823febffdeab53f82da7f9abbea",
+      "output_sha256": "21467f855cf7d546e6c027433f4153eabb8f09c05f2babe734b2cc35cb44a5dc"
+    }
+  },
+  "policies": {
+    "email": "<EMAIL>",
+    "ipv4": "<IPV4>",
+    "recursive_string_field_processing": true,
+    "preserve_event_id": true,
+    "preserve_drain_wildcard": true,
+    "preserve_record_count": true,
+    "preserve_duplicate_records": true,
+    "original_data_modified": false,
+    "high_risk_preflight": "PASS",
+    "residual_sensitive_scan": "PASS"
+  },
+  "limitations": [
+    "Dynamic account identifiers require a separate policy.",
+    "Hostnames and domain identifiers require further review.",
+    "UUID and opaque identifiers require a separate policy.",
+    "Private system paths require further review."
+  ]
+}

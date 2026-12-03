@@ -1,0 +1,33 @@
+{
+  "model": "Qwen3-1.7B",
+  "device": "cuda:0",
+  "requester_id": "local_test_operator",
+  "approver_id": "local_test_approver",
+  "real_tool_execution": false,
+  "network_operations": false,
+  "ticket_operations": false,
+  "database_type": "temporary_sqlite",
+  "checks": {
+    "real_modules_initialized": true,
+    "shared_parser_identity": true,
+    "model_selected_create_ticket": true,
+    "pending_request_persisted": true,
+    "idempotent_replay": true,
+    "independent_approval": true,
+    "independent_rejection": true,
+    "execution_invariant": true,
+    "temporary_database_cleaned": true
+  },
+  "request_ids": [
+    "86a046998d13438894643c1bfb668337",
+    "4d3f3057c2684c928684d3ac04a63696"
+  ],
+  "final_states": {
+    "86a046998d13438894643c1bfb668337": "approved",
+    "4d3f3057c2684c928684d3ac04a63696": "rejected"
+  },
+  "model_output_sha256": "f5b9817262f497e28d3a8b1044245655008ac264cd6bc6f94a7f2c4b647fce8a",
+  "model_path": "Qwen/Qwen3-1.7B (local snapshot)",
+  "timestamp_utc": "2026-11-23T11:58:33.857216+00:00",
+  "status": "PASS"
+}

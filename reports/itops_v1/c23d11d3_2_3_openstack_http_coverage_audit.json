@@ -1,0 +1,97 @@
+{
+  "audit": "C2.3D.11D.3.2.3",
+  "dataset": "OpenStack",
+  "input": "data\\itops_v1\\processed\\loghub_release_sanitized_v1\\OpenStack.jsonl",
+  "input_sha256": "47ef2980638fd323bc36037d3cb64fd2b4343d9dfa3470c5b63999e821ad307b",
+  "classification_rule": "http_method presence identifies HTTP records",
+  "required_http_fields": [
+    "client_ip",
+    "http_method",
+    "http_status",
+    "http_version",
+    "latency_seconds",
+    "request_path",
+    "response_bytes"
+  ],
+  "summary": {
+    "total_records": 2000,
+    "http_records": 1017,
+    "non_http_records": 983,
+    "partial_http_records": 0,
+    "unexpected_http_fields": 0
+  },
+  "components": {
+    "nova.api.openstack.compute.server_external_events": {
+      "total": 22,
+      "http": 0,
+      "non_http": 22,
+      "partial": 0
+    },
+    "nova.api.openstack.wsgi": {
+      "total": 21,
+      "http": 0,
+      "non_http": 21,
+      "partial": 0
+    },
+    "nova.compute.claims": {
+      "total": 168,
+      "http": 0,
+      "non_http": 168,
+      "partial": 0
+    },
+    "nova.compute.manager": {
+      "total": 262,
+      "http": 0,
+      "non_http": 262,
+      "partial": 0
+    },
+    "nova.compute.resource_tracker": {
+      "total": 60,
+      "http": 0,
+      "non_http": 60,
+      "partial": 0
+    },
+    "nova.metadata.wsgi.server": {
+      "total": 208,
+      "http": 208,
+      "non_http": 0,
+      "partial": 0
+    },
+    "nova.osapi_compute.wsgi.server": {
+      "total": 809,
+      "http": 809,
+      "non_http": 0,
+      "partial": 0
+    },
+    "nova.scheduler.host_manager": {
+      "total": 7,
+      "http": 0,
+      "non_http": 7,
+      "partial": 0
+    },
+    "nova.virt.libvirt.driver": {
+      "total": 107,
+      "http": 0,
+      "non_http": 107,
+      "partial": 0
+    },
+    "nova.virt.libvirt.imagecache": {
+      "total": 336,
+      "http": 0,
+      "non_http": 336,
+      "partial": 0
+    }
+  },
+  "checks": {
+    "record_count": true,
+    "http_count": true,
+    "non_http_count": true,
+    "no_partial_http": true,
+    "no_unexpected_http_fields": true,
+    "component_alignment": true
+  },
+  "status": "PASS",
+  "source_data_modified": false,
+  "model_inference": false,
+  "network_operations": false
+}

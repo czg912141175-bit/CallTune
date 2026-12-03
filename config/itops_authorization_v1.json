@@ -1,0 +1,38 @@
+{
+  "config_id": "calltune_itops_authorization",
+  "config_version": "1.0",
+  "environment": "local_test",
+  "default_decision": "deny",
+  "server_access": {
+    "server_allowlist": [
+      "demo-linux-01",
+      "demo-openstack-01"
+    ],
+    "synthetic_identifiers_only": true,
+    "match_mode": "exact"
+  },
+  "network_access": {
+    "hostname_allowlist": [
+      "loghub-lab.invalid"
+    ],
+    "ipv4_allowlist": [
+      "192.0.2.10",
+      "198.51.100.20"
+    ],
+    "match_mode": "exact",
+    "allow_subdomains": false,
+    "dns_resolution": "disabled",
+    "network_execution_enabled": false,
+    "test_only": true
+  },
+  "restrictions": {
+    "deny_by_default": true,
+    "reject_unlisted_servers": true,
+    "reject_unlisted_targets": true,
+    "reject_url_syntax": true,
+    "reject_host_port_syntax": true,
+    "reject_wildcards": true,
+    "arbitrary_shell_execution": false,
+    "unrestricted_network_scanning": false
+  }
+}
